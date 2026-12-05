@@ -1,0 +1,42 @@
+{
+  "created_utc": "2026-12-05T12:17:37+00:00",
+  "segments": "C:\\Users\\User\\Desktop\\greenathon\\CoastPulse\\data\\processed\\coastline_segments\\coastline_tun.gpkg",
+  "n_segments": 9759,
+  "period": [
+    "2026-11-29",
+    "2026-12-05"
+  ],
+  "bbox_wgs84": [
+    7.8324,
+    32.5929,
+    12.163,
+    37.8475
+  ],
+  "current_dataset": "cmems_mod_med_phy-cur_anfc_4.2km_P1D-m",
+  "wind_dataset": "open-meteo 10m wind (forecast/archive API)",
+  "wind_hours_utc": [
+    "00:00",
+    "06:00",
+    "12:00",
+    "18:00"
+  ],
+  "alpha_windage": 0.03,
+  "strong_wind_ms": 8.0,
+  "temporal_resolution": "daily means (vector components), drift computed per day then averaged",
+  "normal_convention": "n = unit seaward normal (east, north); inward = -n; positive onshore = towards coast",
+  "land_source": "Natural Earth 10m land",
+  "normal_sources": {
+    "chain_vote": 9759
+  },
+  "n_normal_local_disagrees_with_chain": 1583,
+  "n_normal_ambiguous": 0,
+  "n_duplicate_geometries": 1736,
+  "current_sample_methods": {
+    "nearest_sea": 8723,
+    "none": 1027,
+    "bilinear": 9
+  },
+  "wind_sample_methods": {
+    "bilinear": 9759
+  }
+}

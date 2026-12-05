@@ -1,0 +1,15 @@
+# Stage 1 - transport indicators (README 6.2 / 6.3)
+geopandas>=1.0
+pyogrio>=0.9
+shapely>=2.0
+pyproj>=3.6
+numpy>=1.26
+pandas>=2.2
+scipy>=1.11
+xarray>=2024.6
+copernicusmarine>=2.0   # Copernicus Marine Toolbox (ARCO/Zarr streaming)
+cdsapi>=0.7.4           # ECMWF Climate Data Store
+h5netcdf>=1.3           # open ERA5 netCDF from an in-memory buffer
+requests>=2.31
+python-dotenv>=1.0
+pytest>=8.0

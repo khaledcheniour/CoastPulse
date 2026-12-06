@@ -1,0 +1,9 @@
+{
+  "model": "YOLO11s-seg (Baseline)",
+  "seed": 42,
+  "val_mask_mAP50": 0.9479,
+  "val_mask_mAP50_95": 0.775,
+  "test_mask_mAP50": 0.8653,
+  "test_mask_mAP50_95": 0.7028,
+  "test_mIoU": 0.8662
+}

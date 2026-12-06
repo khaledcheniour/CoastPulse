@@ -1,0 +1,8 @@
+{
+  "model": "SAM 2 + DINOv2 Enhanced YOLO11s-seg (P3)",
+  "test_mask_mAP50": 0.889,
+  "test_mask_mAP50_95": 0.7111,
+  "test_mIoU": 0.8853,
+  "fps": 45.28,
+  "latency_ms": 22.08
+}

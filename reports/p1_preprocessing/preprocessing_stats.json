@@ -1,0 +1,141 @@
+{
+  "args": {
+    "data": "data/raw/Tunisian-Mediterranean-Coastal-Marine-Litter-Trash-Dataset-Drone-Based-Real-World-Images.v1i.yolov11",
+    "out": "data/processed/tunmed_litter_balanced",
+    "report": "reports/p1_preprocessing",
+    "ratios": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "hash_dist": 10,
+    "frame_block": 50,
+    "target_ratio": 3.0,
+    "max_copies": 5,
+    "seed": 42
+  },
+  "cleaning": {
+    "degenerate polygon (< 4 px^2) removed": 3
+  },
+  "removed": {
+    "augmented copy of a kept tile": 5840,
+    "exact duplicate of a kept image": 2
+  },
+  "groups": {
+    "n": 468,
+    "largest_images": 149,
+    "largest_share_pct": 4.03
+  },
+  "leakage_audit": {
+    "hash<= 10 across splits": 0,
+    "tile names in several splits": 0
+  },
+  "balancing": {
+    "method": "greedy oversampling of the rarest class + distinct geometric transform and colour jitter per copy",
+    "target_ratio": 3.0,
+    "max_copies_per_image": 5,
+    "images_copied": 576,
+    "copies_added": 2865
+  },
+  "class_counts": {
+    "raw export (all splits)": {
+      "Cardboar": 1462,
+      "Fabrics": 2601,
+      "Glass": 1977,
+      "Metal": 1365,
+      "Other": 2080,
+      "Plastic": 10207,
+      "Wood": 1075
+    },
+    "after cleaning + de-dup": {
+      "Cardboar": 567,
+      "Fabrics": 1054,
+      "Glass": 764,
+      "Metal": 534,
+      "Other": 836,
+      "Plastic": 4006,
+      "Wood": 424
+    },
+    "train before balancing": {
+      "Cardboar": 398,
+      "Fabrics": 772,
+      "Glass": 538,
+      "Metal": 375,
+      "Other": 599,
+      "Plastic": 2877,
+      "Wood": 295
+    },
+    "train after balancing": {
+      "Cardboar": 1172,
+      "Fabrics": 1172,
+      "Glass": 1173,
+      "Metal": 1172,
+      "Other": 1172,
+      "Plastic": 3516,
+      "Wood": 1172
+    },
+    "valid": {
+      "Cardboar": 85,
+      "Fabrics": 144,
+      "Glass": 114,
+      "Metal": 80,
+      "Other": 120,
+      "Plastic": 580,
+      "Wood": 65
+    },
+    "test": {
+      "Cardboar": 84,
+      "Fabrics": 138,
+      "Glass": 112,
+      "Metal": 79,
+      "Other": 117,
+      "Plastic": 549,
+      "Wood": 64
+    }
+  },
+  "imbalance_ratio": {
+    "raw export (all splits)": 9.49,
+    "after cleaning + de-dup": 9.45,
+    "train before balancing": 9.75,
+    "train after balancing": 3.0,
+    "valid": 8.92,
+    "test": 8.58
+  },
+  "images": {
+    "raw": 9539,
+    "kept": 3697,
+    "train_final": 5381,
+    "valid_final": 564,
+    "test_final": 617,
+    "train_before_balancing": 2516
+  },
+  "class_share_per_split_pct": {
+    "train": [
+      11.1,
+      11.1,
+      11.1,
+      11.1,
+      11.1,
+      33.3,
+      11.1
+    ],
+    "valid": [
+      7.2,
+      12.1,
+      9.6,
+      6.7,
+      10.1,
+      48.8,
+      5.5
+    ],
+    "test": [
+      7.3,
+      12.1,
+      9.8,
+      6.9,
+      10.2,
+      48.0,
+      5.6
+    ]
+  }
+}

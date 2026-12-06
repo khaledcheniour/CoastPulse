@@ -1,0 +1,5 @@
+{
+  "external_dataset": "Roboflow Release v1 (1440 Test Images)",
+  "test_mask_mAP50": 0.9692,
+  "test_mask_mAP50_95": 0.8327
+}

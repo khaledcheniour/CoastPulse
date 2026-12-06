@@ -1,0 +1,122 @@
+[
+  {
+    "key": "yolo11s_s42_baseline",
+    "model": "YOLO11s-seg baseline",
+    "family": "1 - YOLO11",
+    "params_M": 10.08,
+    "seed": 42,
+    "unseen_mask_mAP50_95": 0.7265171525535465,
+    "unseen_mask_mAP50": 0.8785392544035172,
+    "unseen_box_mAP50_95": 0.8029673923352828,
+    "unseen_mIoU@0.25": 0.7683668778924492,
+    "unseen_P@0.5": 0.8617363344051447,
+    "unseen_R@0.5": 0.864516129032258,
+    "leaked_mask_mAP50_95": 0.8291035945244186,
+    "note": "P2, balanced data",
+    "per_class_AP50_95": {
+      "Cardboar": 0.7598616797770003,
+      "Fabrics": 0.6725812507231439,
+      "Glass": 0.8526764819339077,
+      "Metal": 0.684005186232909,
+      "Other": 0.6108380204087838,
+      "Plastic": 0.8360018678563722,
+      "Wood": 0.6696555809427097
+    }
+  },
+  {
+    "key": "yolo11s_s123_baseline",
+    "model": "YOLO11s-seg baseline",
+    "family": "1 - YOLO11",
+    "params_M": 10.08,
+    "seed": 123,
+    "unseen_mask_mAP50_95": 0.7199493206968266,
+    "unseen_mask_mAP50": 0.8723310030591377,
+    "unseen_box_mAP50_95": 0.7846473610810991,
+    "unseen_mIoU@0.25": 0.7891644400324791,
+    "unseen_P@0.5": 0.8622950819672132,
+    "unseen_R@0.5": 0.8483870967741935,
+    "leaked_mask_mAP50_95": 0.8216139047184828,
+    "note": "P2, balanced data",
+    "per_class_AP50_95": {
+      "Cardboar": 0.8053635657683416,
+      "Fabrics": 0.6470120948136087,
+      "Glass": 0.8586112720973442,
+      "Metal": 0.696864686468647,
+      "Other": 0.5087580295793966,
+      "Plastic": 0.842922200195468,
+      "Wood": 0.6801133959549801
+    }
+  },
+  {
+    "key": "yolo11s_s42_p3",
+    "model": "YOLO11s-seg P3 (copy-paste, +5 ep)",
+    "family": "1 - YOLO11",
+    "params_M": 10.08,
+    "seed": 42,
+    "unseen_mask_mAP50_95": 0.7250229318053085,
+    "unseen_mask_mAP50": 0.8809829721473584,
+    "unseen_box_mAP50_95": 0.8093024565872229,
+    "unseen_mIoU@0.25": 0.7823166431858634,
+    "unseen_P@0.5": 0.8805460750853242,
+    "unseen_R@0.5": 0.832258064516129,
+    "leaked_mask_mAP50_95": 0.8159550562879658,
+    "note": "P3 run, SAM 2 refined 0 images",
+    "per_class_AP50_95": {
+      "Cardboar": 0.7227231651736603,
+      "Fabrics": 0.6898432907979364,
+      "Glass": 0.866980657614428,
+      "Metal": 0.7162093352192362,
+      "Other": 0.543753798255714,
+      "Plastic": 0.8338463209871776,
+      "Wood": 0.7018039545890072
+    }
+  },
+  {
+    "key": "rfdetr_seg_small",
+    "model": "RF-DETR-Seg Small (Roboflow)",
+    "family": "8 - RF-DETR (DINOv2)",
+    "params_M": 33.41,
+    "seed": 42,
+    "unseen_mask_mAP50_95": 0.597777522264383,
+    "unseen_mask_mAP50": 0.8106698175914707,
+    "unseen_box_mAP50_95": 0.6828813898435484,
+    "unseen_mIoU@0.25": 0.6965853922043139,
+    "unseen_P@0.5": 0.8172757475083057,
+    "unseen_R@0.5": 0.7935483870967742,
+    "leaked_mask_mAP50_95": 0.7549538730695301,
+    "note": "official split, no balancing, 384 px",
+    "per_class_AP50_95": {
+      "Cardboar": 0.5934754251050307,
+      "Fabrics": 0.5009033527872266,
+      "Glass": 0.8013879297839113,
+      "Metal": 0.6051705170517052,
+      "Other": 0.32319806794157313,
+      "Plastic": 0.7878572931742329,
+      "Wood": 0.5724500700070007
+    }
+  },
+  {
+    "key": "yolo11n_s3",
+    "model": "YOLO11n-seg (AdamW, stopped 68/100 ep)",
+    "family": "1 - YOLO11",
+    "params_M": 2.86,
+    "seed": 3,
+    "unseen_mask_mAP50_95": 0.6583042713346888,
+    "unseen_mask_mAP50": 0.841042410361144,
+    "unseen_box_mAP50_95": 0.7319596735039794,
+    "unseen_mIoU@0.25": NaN,
+    "unseen_P@0.5": 0.8363636363636363,
+    "unseen_R@0.5": 0.7419354838709677,
+    "leaked_mask_mAP50_95": 0.6567607935269552,
+    "note": "own split",
+    "per_class_AP50_95": {
+      "Cardboar": 0.7580134329222395,
+      "Fabrics": 0.5422610568746247,
+      "Glass": 0.7482347679019605,
+      "Metal": 0.7782778277827783,
+      "Other": 0.3484791805058435,
+      "Plastic": 0.7753174325814515,
+      "Wood": 0.6575462007739235
+    }
+  }
+]

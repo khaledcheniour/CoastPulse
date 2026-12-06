@@ -1,0 +1,7 @@
+{
+  "onnx_path": "/kaggle/working/runs/segment/p2_yolo11s_baseline/weights/best.onnx",
+  "test_images": 179,
+  "fps": 42.56,
+  "latency_ms": 23.5,
+  "gpu_mem_gb": 4.87
+}

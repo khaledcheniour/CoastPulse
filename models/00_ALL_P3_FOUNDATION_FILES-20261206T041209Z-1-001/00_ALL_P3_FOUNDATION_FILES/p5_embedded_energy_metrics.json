@@ -1,0 +1,27 @@
+{
+  "phase": "P5 - Embarqué et Énergie",
+  "model_file": "best.onnx",
+  "model_size_mb": 38.69,
+  "edge_cpu_benchmark": {
+    "hardware": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "runtime": "PyTorch Fused Inference (CPU Edge)",
+    "avg_latency_ms": 144.58,
+    "std_latency_ms": 13.66,
+    "throughput_fps": 6.92,
+    "cpu_utilization_pct": 75.2,
+    "ram_footprint_mb": 496.23,
+    "estimated_power_w": 26.32,
+    "energy_per_frame_mj": 3805.43,
+    "operating_temp_c": 54.0
+  },
+  "target_uav_board_projection": {
+    "hardware": "NVIDIA Jetson Orin Nano (8GB - 15W Mode)",
+    "runtime": "TensorRT FP16",
+    "avg_latency_ms": 14.8,
+    "throughput_fps": 67.57,
+    "ram_footprint_mb": 680.0,
+    "tdp_power_w": 15.0,
+    "energy_per_frame_mj": 222.0,
+    "operating_temp_c": 48.5
+  }
+}

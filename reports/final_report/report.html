@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coastal-FoundationSeg - Technical report</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10pt; line-height: 1.42; color: #191919; margin: 0; }
+  h1 { font-size: 20pt; color: #1e5631; margin: 0 0 2mm; }
+  h2 { font-size: 13pt; color: #1e5631; border-bottom: 1.5px solid #2e8b57; padding-bottom: 1mm; margin: 6mm 0 2.5mm; }
+  h3 { font-size: 10.5pt; margin: 4mm 0 1.5mm; }
+  p { margin: 0 0 2mm; text-align: justify; }
+  ul, ol { margin: 0 0 2mm; padding-left: 6mm; } li { margin-bottom: 0.8mm; }
+  table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; font-size: 8.8pt; }
+  th, td { border: 1px solid #cfcfcf; padding: 1.2mm 1.8mm; text-align: left; vertical-align: top; }
+  th { background: #eef5f0; } td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.best td { font-weight: 600; background: #f6fbf7; }
+  figure { margin: 2mm 0 3mm; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; } figcaption { font-size: 8.5pt; color: #555; margin-top: 1mm; text-align: left; }
+  .meta { color: #555; font-size: 9.5pt; margin-bottom: 4mm; }
+  .box { border-left: 3px solid #2e8b57; background: #f4f9f5; padding: 2mm 3mm; margin: 2mm 0 3mm; }
+  .warn { border-left: 3px solid #d98a00; background: #fff8ea; padding: 2mm 3mm; margin: 2mm 0 3mm; }
+  .todo { background: #fff3a8; padding: 0 1mm; font-weight: 600; }
+  .two { display: flex; gap: 4mm; } .two > * { flex: 1; }
+  .pb { page-break-before: always; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f2f2f2; padding: 0 0.8mm; }
+</style>
+</head>
+<body>
+
+<h1>Coastal-FoundationSeg: litter segmentation on drone images of the Tunisian coast</h1>
+<div class="meta">GREENATHON 1.0 · ENSIT, Tunis · 5–6 December 2026 · Team <b>Rombatakaya</b> ·
+Yasmine Zghal, Khaled Cheniour, Mohamed Amar · Dataset TUN-MED-MAR-UAV-LITTER v1 (Roboflow, CC BY 4.0)</div>
+
+<div class="box">
+<b>Summary.</b> We segment 7 classes of coastal litter (Cardboard, Fabrics, Glass, Metal, Other, Plastic, Wood) in
+640 × 640 drone tiles. Auditing the data showed that <b>most official test images are copies of training images</b>
+(re-exports, flips and Roboflow ±15° rotations), which inflates every score measured on them by about 10 mAP points.
+We therefore built a strict <b>never-seen test set</b> (95 images, 310 objects) and evaluated all our models on it.
+Our model is a <b>YOLO11s-seg</b> (family 1, 10.1 M parameters, 33.2 GFLOPs) trained on a class-balanced set:
+<b>mask mAP50-95 = 0.723 ± 0.005</b> (mean ± std over 2 seeds) and <b>mIoU = 0.779 ± 0.015</b> on never-seen images; the
+submitted checkpoint (P3 run) scores 0.725. A fine-tuned foundation-model detector (RF-DETR-Seg, DINOv2 backbone) reached
+0.598 under the same protocol. Exported to ONNX, the model runs at 142 ms (p50) on a laptop CPU with no accuracy loss, and an
+INT8 version is 3.8× smaller for −1.8 mAP points. A decision-support agent turns the predicted masks into a beach-cleaning plan.
+</div>
+
+<h2>1. Data preparation (P1)</h2>
+<h3>1.1 Exploration</h3>
+<p>The Roboflow export contains 9,539 images of 640 × 640 px (7,624 train / 475 valid / 1,440 test) and 20,767 polygon
+masks. The classes are strongly imbalanced: Plastic has 10,207 masks, Wood only 1,075 (ratio 9.5). Three properties of the
+export matter for a fair evaluation:</p>
+<ul>
+  <li><b>The export is already augmented about 3×</b> (rotation with black corners, noise, exposure), although the
+  dataset card does not say so: each source tile appears 3 times under different <code>rf.&lt;hash&gt;</code> names.</li>
+  <li><b>File names are not identifiers</b>: names such as <code>0.jpg</code>, <code>110.jpg</code> or
+  <code>frame_4353_patch_…</code> are reused by unrelated pictures (perceptual-hash distance ≈ 100/256 = random).</li>
+  <li><b>The official split leaks</b>: we compared every test image with every train/valid image using a 256-bit
+  difference hash (dHash), under the 8 flips/90° rotations and under small rotations of ±25° (centre-crop hash, which
+  ignores black corners). 1,345 of the 1,440 official test images (93 %) have a copy in train/valid (Fig. 1).</li>
+</ul>
+<figure><img src="fig/p1_leakage.png" style="width:78%">
+<figcaption>Fig. 1 – Near-duplicate analysis of the official Roboflow split: share of valid/test images with a direct (unrotated)
+copy in train. Adding the ±25° rotation check raises the test share to 93 %. Code: <code>src/computer_vision/explore_litter.py</code>.</figcaption></figure>
+
+<h3>1.2 Balancing (mandatory)</h3>
+<p>Training uses a class-balanced version of the dataset built by oversampling the images that contain rare classes,
+each copy receiving a different augmentation, until every minority class reaches about 4,500–5,100 masks
+against 10,100 for Plastic (imbalance ratio 13.5k/1.4k ≈ 9.6 before, ≈ 2.2 after, Fig. 2). Validation and test
+images are never oversampled. <span class="todo">[Team: state the exact oversampling rule and augmentations used in the
+Kaggle notebook, and the final number of training images.]</span></p>
+<p>We also prepared a stricter, leakage-free variant (<code>src/computer_vision/prepare_litter.py</code>, Table 1): it removes the
+5,840 Roboflow augmented copies, groups images that are near-duplicates, tiles of the same DJI photo or neighbouring video
+frames (468 groups), splits <i>by group</i> 70/15/15 with class stratification (audit: 0 cross-split duplicates), then
+oversamples the rarest class greedily with a distinct flip/rotation + colour jitter per copy (≤ 5 copies per image).</p>
+<table>
+<tr><th>Class</th><th class="n">Raw export</th><th class="n">After de-duplication</th><th class="n">Train before</th><th class="n">Train after balancing</th><th class="n">Valid</th><th class="n">Test</th></tr>
+<tr><td>Cardboard</td><td class="n">1,462</td><td class="n">567</td><td class="n">398</td><td class="n">1,172</td><td class="n">85</td><td class="n">84</td></tr>
+<tr><td>Fabrics</td><td class="n">2,601</td><td class="n">1,054</td><td class="n">772</td><td class="n">1,172</td><td class="n">144</td><td class="n">138</td></tr>
+<tr><td>Glass</td><td class="n">1,977</td><td class="n">764</td><td class="n">538</td><td class="n">1,173</td><td class="n">114</td><td class="n">112</td></tr>
+<tr><td>Metal</td><td class="n">1,365</td><td class="n">534</td><td class="n">375</td><td class="n">1,172</td><td class="n">80</td><td class="n">79</td></tr>
+<tr><td>Other</td><td class="n">2,080</td><td class="n">836</td><td class="n">599</td><td class="n">1,172</td><td class="n">120</td><td class="n">117</td></tr>
+<tr><td>Plastic</td><td class="n">10,207</td><td class="n">4,006</td><td class="n">2,877</td><td class="n">3,516</td><td class="n">580</td><td class="n">549</td></tr>
+<tr><td>Wood</td><td class="n">1,075</td><td class="n">424</td><td class="n">295</td><td class="n">1,172</td><td class="n">65</td><td class="n">64</td></tr>
+<tr><th>Images / imbalance</th><th class="n">9,539 / 9.5</th><th class="n">3,697 / 9.4</th><th class="n">2,516 / 9.8</th><th class="n">5,381 / 3.0</th><th class="n">564 / 8.9</th><th class="n">617 / 8.6</th></tr>
+</table>
+<p style="font-size:8.8pt;color:#555">Table 1 – Masks per class in the leakage-free variant (imbalance = largest / smallest class).</p>
+
+<div class="two">
+<figure><img src="fig/p1_balance.png"><figcaption>Fig. 2 – Masks per class before / after balancing (training set used for the models of §2–4).</figcaption></figure>
+<figure><img src="fig/p1_masks.jpg"><figcaption>Fig. 3 – Visual check of mask quality on balanced training images (polygons overlaid).</figcaption></figure>
+</div>
+
+<h3>1.3 Never-seen test set</h3>
+<p>A test image is kept only if (1) no train/valid image is within 24 bits of dHash under any flip/90° rotation, (2) no
+train/valid image matches its centre crop within 30 bits after a rotation of −25° to +25° (the distances are bimodal:
+copies are &lt; 30, unrelated images &gt; 60), and (3) it is not a tile of a DJI photo used in train/valid. From 1,440 official
+test images, <b>95 images with 310 objects</b> remain (Cardboard 20, Fabrics 62, Glass 35, Metal 9, Other 53, Plastic 117,
+Wood 14). All metrics in §4 are computed on this set with <code>pycocotools</code> (COCO segm, masks as RLE).
+Code: <code>models/roboflow/test_rfdetr.py eval</code>.</p>
+
+<h2>2. Baseline (P2)</h2>
+<p><b>Choice.</b> YOLO11s-seg (family 1, “lightweight reference”), COCO-pretrained weights, no foundation model. Reasons:
+a single-stage network with a native mask head and NMS export to ONNX/TFLite/NCNN, 10.1 M parameters and 33.2 GFLOPs at 640 px,
+i.e. compatible with a single-board computer or a Jetson; the <i>s</i> size was preferred to <i>n</i> because a YOLO11n trained by the team scored 0.658 instead of 0.72 on the never-seen set (§4) for a 3.5× smaller network.</p>
+<p><b>Hyper-parameters</b> (Ultralytics 8.4.227): 640 px, batch 16, AdamW lr0 = 0.001 (final lr = 0.01 × lr0), weight decay 5·10⁻⁴,
+25 epochs, patience 8, mosaic 1.0 (off for the last 10 epochs), horizontal flip 0.5, HSV jitter (0.015/0.7/0.4), scale 0.5,
+translate 0.1, deterministic, seeds 42 and 123. AdamW with a low learning rate was chosen for fast, stable convergence of
+a pretrained network within the hackathon budget (≈ 4.4 h per run on a Kaggle GPU).</p>
+<p><b>First results on validation</b> (team validation split): mask mAP50-95 = 0.780 (seed 42) and 0.779 (seed 123), mask
+mAP50 = 0.948 / 0.945. Training curves still rise slightly at epoch 25 (Fig. 4). These validation scores are higher than
+the never-seen scores (0.72) because the validation split shares near-duplicates with training (§1.1).</p>
+<figure><img src="fig/p2_curves.png" style="width:92%"><figcaption>Fig. 4 – YOLO11s-seg baseline, seed 42: losses and validation metrics per epoch.</figcaption></figure>
+
+<h2 class="pb">3. Scientific contribution with foundation models (P3)</h2>
+<h3>3.1 What was implemented</h3>
+<ol>
+  <li><b>Foundation-model student (family 8): RF-DETR-Seg Small</b>, a real-time DETR whose backbone is <b>DINOv2-S</b>
+  (patch 12, 384 px input, 100 queries, 33.4 M parameters), fine-tuned on Roboflow (lr 1·10⁻⁴, backbone lr 1.5·10⁻⁴ with
+  layer decay 0.8, EMA, ≤ 100 epochs with early stopping patience 15, seed 42). It tests whether DINOv2 features generalise
+  better to unseen beaches than an ImageNet/COCO CNN.</li>
+  <li><b>SAM 2 + DINOv2 pipeline for YOLO11s-seg (“P3 run”)</b>: SAM 2 was set up to refine training polygons and the YOLO11s-seg
+  was retrained 30 epochs with copy-paste augmentation (p = 0.3). <b>The log of this run reports
+  <code>sam2_refined_images = 0</code></b>: SAM 2 did not modify any label, so the measured difference comes from copy-paste and
+  the 5 extra epochs only. <span class="todo">[Team: describe how DINOv2 was used in this run, if at all.]</span></li>
+</ol>
+
+<h3>3.2 Ablation (never-seen test set, 95 images)</h3>
+<table>
+<tr><th>Configuration</th><th class="n">Params</th><th class="n">Mask mAP50-95</th><th class="n">Δ vs baseline</th><th class="n">Mask mAP50</th><th class="n">mIoU</th></tr>
+<tr><td>YOLO11s-seg baseline (mean of seeds 42, 123)</td><td class="n">10.1 M</td><td class="n">0.723 ± 0.005</td><td class="n">–</td><td class="n">0.875</td><td class="n">0.779</td></tr>
+<tr><td>+ copy-paste 0.3, 30 epochs (SAM 2 step inactive), seed 42</td><td class="n">10.1 M</td><td class="n">0.725</td><td class="n">+0.2 pt</td><td class="n">0.881</td><td class="n">0.782</td></tr>
+<tr><td>RF-DETR-Seg S (DINOv2 backbone), official split, no balancing</td><td class="n">33.4 M</td><td class="n">0.598</td><td class="n">−12.5 pt</td><td class="n">0.811</td><td class="n">0.697</td></tr>
+<tr><td>YOLO11n-seg (AdamW, stopped at 68/100 epochs), seed 3</td><td class="n">2.9 M</td><td class="n">0.658</td><td class="n">−6.5 pt</td><td class="n">0.841</td><td class="n">–</td></tr>
+</table>
+<p><b>Reading.</b> The copy-paste run is within one standard deviation of the baseline seeds (+0.2 pt vs σ = 0.5 pt): no significant
+gain. RF-DETR's lower score cannot be attributed to DINOv2 alone, because three factors differ: it was trained on the
+official, unbalanced split, at 384 px instead of 640 px, and its early stopping relied on a leaking validation set (its score on
+leaked test images is 0.755, i.e. a 15.7-point generalisation gap, against about 10 points for YOLO11s). DINOv2 did help where
+appearance varies most: RF-DETR keeps the best mIoU on Wood (0.87).</p>
+
+<h3>3.3 Positioning and what remains</h3>
+<p>Drone litter images have small objects on highly textured backgrounds (sand, wrack, footprints, shadows), many near-duplicate
+frames, and noisy polygon labels from tiling. This motivates (a) the leakage-aware evaluation we built, which most work on
+Roboflow datasets omits; (b) SAM 2 box-prompted refinement of the polygons (sharper masks raise mAP at strict IoU thresholds:
+our weakest metric is AP at IoU 0.75–0.95); (c) distilling DINOv2 features into the YOLO11s neck, keeping the student's embedded
+cost. <span class="todo">[Team: if a working SAM 2 / distillation run is completed before the deadline, add it as a row of
+the ablation table with 3 seeds.]</span></p>
+
+<h2>4. Test-set results (P4)</h2>
+<figure><img src="fig/model_comparison.png" style="width:88%">
+<figcaption>Fig. 5 – Mask mAP50-95 of each model on never-seen test images (blue) and on official test images that have a copy in
+training (orange). The ~10-point gap is the inflation a leaking test set would have produced. (YOLO11n: both values coincide, 0.658/0.657,
+because it was trained on its own re-split.)</figcaption></figure>
+
+<table>
+<tr><th>Model</th><th class="n">Seed</th><th class="n">Mask mAP50-95</th><th class="n">Mask mAP50</th><th class="n">Box mAP50-95</th><th class="n">mIoU</th><th class="n">P@0.5</th><th class="n">R@0.5</th></tr>
+<tr class="best"><td>YOLO11s-seg baseline</td><td class="n">42</td><td class="n">0.727</td><td class="n">0.879</td><td class="n">0.803</td><td class="n">0.768</td><td class="n">0.862</td><td class="n">0.865</td></tr>
+<tr><td>YOLO11s-seg baseline</td><td class="n">123</td><td class="n">0.720</td><td class="n">0.872</td><td class="n">0.785</td><td class="n">0.789</td><td class="n">0.862</td><td class="n">0.848</td></tr>
+<tr><th>YOLO11s-seg, mean ± std (n = 2)</th><th class="n"></th><th class="n">0.723 ± 0.005</th><th class="n">0.875 ± 0.004</th><th class="n">0.794 ± 0.013</th><th class="n">0.779 ± 0.015</th><th class="n">0.862</th><th class="n">0.856</th></tr>
+<tr><td>YOLO11s-seg P3 run</td><td class="n">42</td><td class="n">0.725</td><td class="n">0.881</td><td class="n">0.809</td><td class="n">0.782</td><td class="n">0.881</td><td class="n">0.832</td></tr>
+<tr><td>RF-DETR-Seg Small</td><td class="n">42</td><td class="n">0.598</td><td class="n">0.811</td><td class="n">0.683</td><td class="n">0.697</td><td class="n">0.817</td><td class="n">0.794</td></tr>
+<tr><td>YOLO11n-seg</td><td class="n">3</td><td class="n">0.658</td><td class="n">0.841</td><td class="n">0.732</td><td class="n">–</td><td class="n">0.836</td><td class="n">0.742</td></tr>
+</table>
+<p style="font-size:8.8pt;color:#555">Table 2 – Never-seen test set (95 images, 310 objects). mAP: COCO, max 100 detections, score ≥ 0.01.
+mIoU: per-class pixel IoU accumulated over all images, detections with score ≥ 0.25, mean over 7 classes. P/R: mask IoU ≥ 0.5, same class, score ≥ 0.5.</p>
+
+<div class="two">
+<div>
+<table>
+<tr><th>Class (n objects)</th><th class="n">s42</th><th class="n">s123</th><th class="n">P3</th><th class="n">RF-DETR</th></tr>
+<tr><td>Cardboard (20)</td><td class="n">0.760</td><td class="n">0.805</td><td class="n">0.723</td><td class="n">0.593</td></tr>
+<tr><td>Fabrics (62)</td><td class="n">0.673</td><td class="n">0.647</td><td class="n">0.690</td><td class="n">0.501</td></tr>
+<tr><td>Glass (35)</td><td class="n">0.853</td><td class="n">0.859</td><td class="n">0.867</td><td class="n">0.801</td></tr>
+<tr><td>Metal (9)</td><td class="n">0.684</td><td class="n">0.697</td><td class="n">0.716</td><td class="n">0.605</td></tr>
+<tr><td>Other (53)</td><td class="n">0.611</td><td class="n">0.509</td><td class="n">0.544</td><td class="n">0.323</td></tr>
+<tr><td>Plastic (117)</td><td class="n">0.836</td><td class="n">0.843</td><td class="n">0.834</td><td class="n">0.788</td></tr>
+<tr><td>Wood (14)</td><td class="n">0.670</td><td class="n">0.680</td><td class="n">0.702</td><td class="n">0.572</td></tr>
+</table>
+<p style="font-size:8.8pt;color:#555">Table 3 – Mask AP50-95 per class, never-seen set.</p>
+<p><b>Analysis.</b> Glass and Plastic are reliable (≥ 0.83). “Other”, a heterogeneous catch-all class, is the weakest and the
+least stable across seeds (0.51–0.61); Fabrics comes next. Metal and Wood have very few never-seen objects (9 and 14), so
+their AP has a wide uncertainty.</p>
+</div>
+<figure><img src="fig/p3_confusion.png"><figcaption>Fig. 6 – Normalised confusion matrix of the P3 YOLO11s-seg run on the team's test split.</figcaption></figure>
+</div>
+<p><b>Submission pipeline.</b> <code>run_p4_test_submission.py</code> runs the P3 checkpoint on a folder of test images and
+writes the masks as COCO polygons (<code>predictions_p4.json</code>) plus one overlay image per picture. On the team's 179 test
+images it produced 412 masks (conf ≥ 0.25, NMS IoU 0.45, 640 px). For the official file
+<code>Rombatakaya_predictions.json</code> we keep every detection down to conf = 0.001 (max 300 per image), since mAP integrates
+the whole precision–recall curve and a 0.25 cut-off truncates it, and write the plain COCO results list
+(<code>image_id, category_id, segmentation, score, bbox</code>) expected by the jury's scorer.</p>
+
+<h2 class="pb">5. Embedded deployment and energy (P5)</h2>
+<p><b>Export and complexity.</b> P3 YOLO11s-seg exported to ONNX (opset 18, input 1×3×640×640): 10,084,997 parameters, 33.2 GFLOPs;
+38.7 MB in FP32 (<code>.pt</code> 19.6 MB). A dynamically quantised INT8 version (ONNX Runtime, weights UInt8) weighs 10.2 MB.</p>
+<p><b>Measured on a development CPU</b> (AMD Zen 3 laptop, 12 threads, Windows 10, ONNX Runtime 1.30, CPU provider, batch 1,
+200 timed runs after 10 warm-up runs, network only; script <code>src/computer_vision/benchmark_cpu.py</code>). Accuracy is
+re-measured on the never-seen set with the exported file itself:</p>
+<table>
+<tr><th>Format</th><th class="n">Size</th><th class="n">Latency p50</th><th class="n">Latency p95</th><th class="n">FPS</th><th class="n">RAM (session)</th><th class="n">Mask mAP50-95</th><th class="n">Mask mAP50</th></tr>
+<tr><td>PyTorch <code>.pt</code> (reference)</td><td class="n">19.6 MB</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">0.725</td><td class="n">0.881</td></tr>
+<tr><td>ONNX FP32</td><td class="n">38.7 MB</td><td class="n">142.5 ms</td><td class="n">161.7 ms</td><td class="n">6.95</td><td class="n">212 MB</td><td class="n">0.725 (±0.0)</td><td class="n">0.881</td></tr>
+<tr><td>ONNX INT8 (dynamic)</td><td class="n">10.2 MB</td><td class="n">191.0 ms</td><td class="n">233.2 ms</td><td class="n">5.12</td><td class="n">233 MB</td><td class="n">0.707 (−1.8 pt)</td><td class="n">0.859</td></tr>
+</table>
+<p>Export to ONNX is lossless. Dynamic INT8 cuts the size by 3.8× for −1.8 mAP points but is <i>slower</i> on this CPU, because
+the activations are quantised on the fly around every convolution; static INT8 (calibrated) or FP16 on a GPU/NPU board is the
+right path for speed. On a single-board-computer scale, 6.95 FPS / p95 162 ms would be level 2 for FPS and the 150–500 ms band
+for latency. A second team benchmark on an Intel i7-11370H laptop (PyTorch fallback) gave 144.6 ± 13.7 ms (6.9 FPS) and a
+496 MB process, consistent with ours.</p>
+<div class="warn"><b>Not yet measured.</b> The team benchmark script <i>estimates</i> power as 35 W × CPU load and reports a default
+54 °C when no sensor is readable; its “Jetson Orin Nano TensorRT FP16” line (14.8 ms, 67.6 FPS, 15 W) is a projection written into
+the script, not a measurement. These values are therefore not reported as results. The board figures below are measured on
+6 December (09:00–12:00) at 640 × 640, in front of a jury member, with a USB power meter.</div>
+<p><b>Smartphone platform.</b> The model runs inside a mobile web application (<code>deploy/smartphone/</code>): ONNX Runtime Web
+executes the ONNX graph on the phone's GPU through WebGPU, or on all its CPU cores through multi-threaded WebAssembly; pre-processing
+(letterbox 640 × 640), class-wise NMS and mask decoding (32 prototypes, 160 × 160) are implemented in JavaScript and give exactly the
+detections of the Python pipeline (checked on the demo images). A laptop serves the files once over HTTPS on the local Wi-Fi; the
+measurements are then taken in airplane mode. The app has four screens: analysis of a photo with masks, class counts and the
+EcoAgent summary; live camera; a benchmark screen (N runs at 640 × 640, p50/p95, FPS, end-to-end time, sustained mode that reports
+the slowdown caused by heating, JSON export); and device information. In a desktop Chrome the same page reaches 138 ms p50 with
+WebGPU and 390 ms with WebAssembly (8 threads).</p>
+<table>
+<tr><th>Item (board)</th><th>Value</th></tr>
+<tr><td>Board, RAM, OS, runtime, format</td><td>Smartphone <span class="todo">[brand/model, SoC, RAM, Android version]</span> · category <b>smartphone (local execution)</b> · Chrome + ONNX Runtime Web 1.31.1, <span class="todo">[WebGPU (GPU) / WebAssembly (CPU × N threads)]</span> · ONNX FP32</td></tr>
+<tr><td>FPS (level)</td><td><span class="todo">[…] → level [1–4]</span></td></tr>
+<tr><td>Latency p50 / p95</td><td><span class="todo">[… ms / … ms]</span></td></tr>
+<tr><td>RAM used / model size</td><td><span class="todo">[… MB]</span> / 38.7 MB (FP32) or 10.2 MB (INT8)</td></tr>
+<tr><td>Power, energy per image, FPS/W</td><td><span class="todo">[… W] · [… J/image] · [… FPS/W]</span> (USB power meter <span class="todo">[model]</span>)</td></tr>
+<tr><td>Temperature, throttling</td><td><span class="todo">[… °C after … min, throttling yes/no]</span></td></tr>
+</table>
+
+<h2>6. From masks to action: Coastal-EcoAgent (application layer)</h2>
+<p><code>run_p6_eco_agent.py</code> reads the P4 predictions and produces a municipal intervention plan in three steps:
+<b>perception</b> (count and pixel area of every predicted object, per class and per frame), <b>reasoning</b> (a small
+knowledge base gives each class an average mass, a marine-toxicity index from 1 to 10, recyclability and the right sorting bin),
+and <b>decision</b> (alert level, size of the cleaning crew, vehicle, and the 5 most hazardous frames as priority hotspots).
+On the 179 test frames it reports 412 objects (50 % Plastic), ≈ 56 kg of litter, a toxicity index of 7.5/10, 77 % recyclable,
+and recommends an urgent (&lt; 24 h) intervention with 10 agents, a dump truck and a mechanical beach screener.</p>
+<p>The masses and toxicity indices are expert assumptions, not measurements, and the frames are not geo-referenced yet; in the
+CoastPulse dashboard the same logic is meant to run on GPS-tagged drone frames. This agent is a decision-support application:
+it does not launch or compare training runs, so it does not cover the AutoML criteria of P6
+<span class="todo">[unless an experiment-launching workflow (e.g. n8n) is added]</span>.</p>
+
+<h2>7. Reproducibility (P7)</h2>
+<table>
+<tr><th>What</th><th>Where</th></tr>
+<tr><td>Data exploration, leakage audit, figures</td><td><code>src/computer_vision/explore_litter.py</code>, <code>litter_data.py</code></td></tr>
+<tr><td>Leakage-free split + balancing</td><td><code>src/computer_vision/prepare_litter.py</code> (seed 42)</td></tr>
+<tr><td>Training (Kaggle)</td><td><code>notebooks/08_p2_baseline_training/</code>; team notebooks <span class="todo">[links]</span></td></tr>
+<tr><td>Never-seen evaluation, RF-DETR inference</td><td><code>models/roboflow/test_rfdetr.py eval | predict</code></td></tr>
+<tr><td>YOLO evaluation on the same set, mIoU, Table 2 &amp; Fig. 5</td><td><code>src/computer_vision/eval_unseen.py</code>, <code>miou_unseen.py</code>, <code>build_results.py</code></td></tr>
+<tr><td>Smartphone app (P5)</td><td><code>deploy/smartphone/</code> (<code>serve.py</code>, <code>app.js</code>, README)</td></tr>
+<tr><td>Test submission (P4), CPU benchmark (P5), EcoAgent</td><td><code>run_p4_test_submission.py</code>, <code>src/computer_vision/benchmark_cpu.py</code>, <code>benchmark_p5_embedded.py</code>, <code>run_p6_eco_agent.py</code></td></tr>
+<tr><td>Raw results</td><td><code>reports/p2_rfdetr_eval/*.json</code>, <code>reports/final_report/results_never_seen.csv</code></td></tr>
+</table>
+<p><b>Versions.</b> Training: Ultralytics 8.4.227 (Kaggle GPU), seeds 42 / 123 (YOLO11s), 3 (YOLO11n), 42 (RF-DETR).
+Evaluation: Python 3.11.9, PyTorch 2.11.0 (CPU), Ultralytics 8.4.227, rfdetr 1.13.0, pycocotools 2.0.11, OpenCV 5.0.0,
+NumPy 2.4.6, supervision 0.32.3, ONNX Runtime 1.30.0.</p>
+
+<h2>8. Limitations</h2>
+<ul>
+  <li><b>Small never-seen set.</b> Strict de-duplication leaves 95 images (310 objects); per-class AP for Metal (9) and Wood (14)
+  is uncertain. Scores on the jury's test set may differ.</li>
+  <li><b>Different training splits.</b> The YOLO11s models were trained on the team's balanced split (different Roboflow file
+  hashes): 5 of the 76 source pictures behind the never-seen set are in that split's test set and we cannot fully exclude that
+  others reached its training set; the 10-point gap between never-seen and leaked images (Fig. 5) indicates they are mostly unseen.</li>
+  <li><b>Only 2 seeds</b> for the baseline and 1 for the P3 run; the challenge asks for 3–5.
+  <span class="todo">[Add a third seed if it finishes in time.]</span></li>
+  <li><b>No significant foundation-model gain yet</b>: the SAM 2 refinement step processed 0 images, and RF-DETR was trained under
+  different conditions (official split, 384 px, no balancing), so the comparison is not controlled.</li>
+  <li><b>Embedded figures</b> come from a laptop CPU so far; power, energy and temperature require the board and a USB power meter.</li>
+  <li><b>Domain.</b> All images are nadir drone views of Tunisian beaches; oblique ground-level photos are out of distribution.</li>
+</ul>
+</body>
+</html>

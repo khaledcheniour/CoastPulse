@@ -1,0 +1,8 @@
+,raw export (all splits),after cleaning + de-dup,train before balancing,train after balancing,valid,test
+Cardboar,1462,567,398,1172,85,84
+Fabrics,2601,1054,772,1172,144,138
+Glass,1977,764,538,1173,114,112
+Metal,1365,534,375,1172,80,79
+Other,2080,836,599,1172,120,117
+Plastic,10207,4006,2877,3516,580,549
+Wood,1075,424,295,1172,65,64

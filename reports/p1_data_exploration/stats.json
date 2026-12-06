@@ -1,0 +1,228 @@
+{
+  "dataset": "data\\raw\\Tunisian-Mediterranean-Coastal-Marine-Litter-Trash-Dataset-Drone-Based-Real-World-Images.v1i.yolov11",
+  "classes": [
+    "Cardboar",
+    "Fabrics",
+    "Glass",
+    "Metal",
+    "Other",
+    "Plastic",
+    "Wood"
+  ],
+  "objects_per_class": {
+    "train": {
+      "Cardboar": 1153.0,
+      "Fabrics": 2014.0,
+      "Glass": 1607.0,
+      "Metal": 1080.0,
+      "Other": 1648.0,
+      "Plastic": 8018.0,
+      "Wood": 842.0
+    },
+    "valid": {
+      "Cardboar": 72.0,
+      "Fabrics": 160.0,
+      "Glass": 87.0,
+      "Metal": 67.0,
+      "Other": 104.0,
+      "Plastic": 571.0,
+      "Wood": 53.0
+    },
+    "test": {
+      "Cardboar": 237.0,
+      "Fabrics": 427.0,
+      "Glass": 283.0,
+      "Metal": 218.0,
+      "Other": 328.0,
+      "Plastic": 1618.0,
+      "Wood": 180.0
+    },
+    "total": {
+      "Cardboar": 1462.0,
+      "Fabrics": 2601.0,
+      "Glass": 1977.0,
+      "Metal": 1365.0,
+      "Other": 2080.0,
+      "Plastic": 10207.0,
+      "Wood": 1075.0
+    },
+    "share_%": {
+      "Cardboar": 7.0,
+      "Fabrics": 12.5,
+      "Glass": 9.5,
+      "Metal": 6.6,
+      "Other": 10.0,
+      "Plastic": 49.2,
+      "Wood": 5.2
+    }
+  },
+  "imbalance_ratio_max_over_min": 9.49,
+  "images_per_split": {
+    "train": 7624,
+    "valid": 475,
+    "test": 1440
+  },
+  "images_without_objects": 0,
+  "images_containing_class": {
+    "Cardboar": 1332,
+    "Fabrics": 1226,
+    "Glass": 1670,
+    "Metal": 1306,
+    "Other": 1094,
+    "Plastic": 6064,
+    "Wood": 930
+  },
+  "image_sources": {
+    "test": {
+      "DJI photo tiles": 335,
+      "numbered images": 112,
+      "video frame patches": 993
+    },
+    "train": {
+      "DJI photo tiles": 1811,
+      "numbered images": 537,
+      "video frame patches": 5276
+    },
+    "valid": {
+      "DJI photo tiles": 97,
+      "numbered images": 36,
+      "video frame patches": 342
+    }
+  },
+  "distinct_source_names": 3615,
+  "objects_per_image": {
+    "mean": 2.18,
+    "median": 1.0,
+    "max": 24
+  },
+  "size_category_share_per_class": {
+    "small": {
+      "Cardboar": 0.021,
+      "Fabrics": 0.008,
+      "Glass": 0.032,
+      "Metal": 0.024,
+      "Other": 0.088,
+      "Plastic": 0.033,
+      "Wood": 0.041
+    },
+    "medium": {
+      "Cardboar": 0.587,
+      "Fabrics": 0.542,
+      "Glass": 0.421,
+      "Metal": 0.427,
+      "Other": 0.731,
+      "Plastic": 0.603,
+      "Wood": 0.626
+    },
+    "large": {
+      "Cardboar": 0.392,
+      "Fabrics": 0.449,
+      "Glass": 0.546,
+      "Metal": 0.549,
+      "Other": 0.181,
+      "Plastic": 0.365,
+      "Wood": 0.333
+    }
+  },
+  "cooccurrence": [
+    [
+      1332,
+      120,
+      113,
+      67,
+      127,
+      470,
+      132
+    ],
+    [
+      120,
+      1226,
+      85,
+      144,
+      534,
+      1026,
+      214
+    ],
+    [
+      113,
+      85,
+      1670,
+      9,
+      52,
+      316,
+      147
+    ],
+    [
+      67,
+      144,
+      9,
+      1306,
+      113,
+      293,
+      109
+    ],
+    [
+      127,
+      534,
+      52,
+      113,
+      1094,
+      910,
+      204
+    ],
+    [
+      470,
+      1026,
+      316,
+      293,
+      910,
+      6064,
+      555
+    ],
+    [
+      132,
+      214,
+      147,
+      109,
+      204,
+      555,
+      930
+    ]
+  ],
+  "annotation_issues": {
+    "degenerate polygon (< 4 px^2)": 3
+  },
+  "exact_duplicate_pairs": 1709,
+  "exact_duplicate_pairs_with_different_labels": 3,
+  "exact_duplicate_pairs_by_split": {
+    "train-train": 1073,
+    "train-test": 421,
+    "train-valid": 137,
+    "valid-test": 21,
+    "valid-valid": 7,
+    "test-test": 50
+  },
+  "official_split_leakage_pct_with_near_duplicate_in_train": {
+    "0": {
+      "valid": 12.8,
+      "test": 11.7
+    },
+    "5": {
+      "valid": 43.6,
+      "test": 43.7
+    },
+    "10": {
+      "valid": 48.8,
+      "test": 50.2
+    },
+    "20": {
+      "valid": 52.4,
+      "test": 52.9
+    }
+  },
+  "leakage_groups_dist10": {
+    "groups": 5120,
+    "largest": 102,
+    "singletons": 2911
+  }
+}

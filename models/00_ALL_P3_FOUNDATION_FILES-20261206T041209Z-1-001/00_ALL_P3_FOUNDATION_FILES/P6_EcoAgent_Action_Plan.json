@@ -1,0 +1,95 @@
+{
+  "agent_system": "Coastal-EcoAgent v1.0 (Autonomous Marine Litter Decision Agent)",
+  "timestamp": "2026-12-06T05:03:27.167028",
+  "source_p4_file": "P4_Submission_Outputs\\predictions_p4.json",
+  "scanned_frames": 179,
+  "environmental_diagnosis": {
+    "total_debris_detected": 412,
+    "estimated_total_mass_kg": 55.71,
+    "marine_toxicity_index_10": 7.51,
+    "recyclable_fraction_pct": 77.4,
+    "alert_status": "CRITIQUE (Intervention Urgente < 24h)"
+  },
+  "class_impact_analysis": {
+    "Plastic": {
+      "detected_count": 207,
+      "share_pct": 50.2,
+      "estimated_weight_kg": 9.31,
+      "toxicity_score": 9.2,
+      "sorting_instruction": "Bac Jaune (Plastique & Emballages)"
+    },
+    "Other": {
+      "detected_count": 52,
+      "share_pct": 12.6,
+      "estimated_weight_kg": 7.8,
+      "toxicity_score": 7.5,
+      "sorting_instruction": "Déchets Ultimes / Tri Manuel"
+    },
+    "Fabrics": {
+      "detected_count": 41,
+      "share_pct": 10.0,
+      "estimated_weight_kg": 10.25,
+      "toxicity_score": 6.8,
+      "sorting_instruction": "Conteneur Textile / Incinération contrôlée"
+    },
+    "Cardboar": {
+      "detected_count": 31,
+      "share_pct": 7.5,
+      "estimated_weight_kg": 3.72,
+      "toxicity_score": 2.5,
+      "sorting_instruction": "Bac Bleu (Papier & Carton)"
+    },
+    "Metal": {
+      "detected_count": 30,
+      "share_pct": 7.3,
+      "estimated_weight_kg": 1.05,
+      "toxicity_score": 7.0,
+      "sorting_instruction": "Bac Jaune (Métaux / Aluminium)"
+    },
+    "Glass": {
+      "detected_count": 29,
+      "share_pct": 7.0,
+      "estimated_weight_kg": 9.28,
+      "toxicity_score": 6.5,
+      "sorting_instruction": "Bac Vert (Verre - Danger coupures)"
+    },
+    "Wood": {
+      "detected_count": 22,
+      "share_pct": 5.3,
+      "estimated_weight_kg": 14.3,
+      "toxicity_score": 2.0,
+      "sorting_instruction": "Valorisation Bois / Compostage"
+    }
+  },
+  "municipal_logistics_plan": {
+    "recommended_cleaning_crew": "10 agents municipaux (équipés de gants anti-coupures pour le verre)",
+    "recommended_equipment": "Camion Benne + Cribleuse de Plage Mécanique",
+    "priority_hotspots_frames": [
+      {
+        "rank": 1,
+        "frame_id": "frame_4452_patch_2240_640_jpg.rf.4acabb4f8cb28db1306c5fcb673cccc0.jpg",
+        "hazard_score": 106.3
+      },
+      {
+        "rank": 2,
+        "frame_id": "frame_1167_patch_960_0_jpg.rf.8f124fe7748512aa2335c94a8e7f0989.jpg",
+        "hazard_score": 85.6
+      },
+      {
+        "rank": 3,
+        "frame_id": "frame_6753_patch_640_0_jpg.rf.9a2d25b85d2aa1f1bca4e8d05920e942.jpg",
+        "hazard_score": 84.3
+      },
+      {
+        "rank": 4,
+        "frame_id": "frame_5490_patch_3200_640_jpg.rf.0fd64df72259aa201d51e8b680cb1828.jpg",
+        "hazard_score": 81.1
+      },
+      {
+        "rank": 5,
+        "frame_id": "frame_1002_patch_1280_640_jpg.rf.9c29d0a26006cab99e68e348797a08a7.jpg",
+        "hazard_score": 76.3
+      }
+    ]
+  }
+}

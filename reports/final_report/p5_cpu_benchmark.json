@@ -1,0 +1,27 @@
+{
+  "hardware": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD (12 threads), Windows 10, laptop CPU (development machine, not the board)",
+  "runtime": "ONNX Runtime 1.30.0 CPUExecutionProvider, batch 1, 1x3x640x640, model only (no pre/post-processing)",
+  "runs": 200,
+  "fp32": {
+    "p50_ms": 142.5,
+    "p95_ms": 161.7,
+    "mean_ms": 143.8,
+    "fps": 6.95,
+    "ram_session_mb": 211.7,
+    "ram_process_mb": 542.6,
+    "size_mb": 38.7,
+    "never_seen_mask_mAP50_95": 0.725,
+    "never_seen_mask_mAP50": 0.881
+  },
+  "int8_dynamic": {
+    "p50_ms": 191.0,
+    "p95_ms": 233.2,
+    "mean_ms": 195.2,
+    "fps": 5.12,
+    "ram_session_mb": 233.3,
+    "ram_process_mb": 628.6,
+    "size_mb": 10.2,
+    "never_seen_mask_mAP50_95": 0.7071,
+    "never_seen_mask_mAP50": 0.8594
+  }
+}

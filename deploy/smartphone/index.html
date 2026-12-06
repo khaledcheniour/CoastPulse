@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d4f">
+<title>CoastPulse · On-device litter segmentation</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230b3d4f%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%231fa37a%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <div><h1>CoastPulse</h1><p>On-device coastal litter segmentation</p></div>
+  </div>
+  <div id="status" class="status loading"><span class="dot"></span><span id="statusText">Loading model…</span></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="analyse" role="tab">Analyse</button>
+  <button class="tab" data-tab="live" role="tab">Live camera</button>
+  <button class="tab" data-tab="bench" role="tab">Benchmark</button>
+  <button class="tab" data-tab="about" role="tab">Device</button>
+</nav>
+
+<main>
+  <!-- ANALYSE -->
+  <section id="tab-analyse" class="panel active">
+    <div class="actions">
+      <label class="btn primary">Take / choose photo
+        <input id="fileInput" type="file" accept="image/*" capture="environment" hidden>
+      </label>
+      <button id="galleryBtn" class="btn">Gallery</button>
+    </div>
+    <div id="samples" class="samples" aria-label="Drone test images"></div>
+    <div class="stage">
+      <canvas id="view"></canvas>
+      <div id="placeholder" class="placeholder">Pick a drone image or take a photo.<br>Inference runs on this phone.</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span class="k">Objects</span><span id="kObjects" class="v">–</span></div>
+      <div class="kpi"><span class="k">Model</span><span id="kModel" class="v">–</span></div>
+      <div class="kpi"><span class="k">Total</span><span id="kTotal" class="v">–</span></div>
+    </div>
+    <div id="classBars" class="bars"></div>
+    <div id="eco" class="card eco hidden"></div>
+  </section>
+
+  <!-- LIVE -->
+  <section id="tab-live" class="panel">
+    <div class="actions">
+      <button id="liveBtn" class="btn primary">Start camera</button>
+      <span id="liveFps" class="pill">– FPS</span>
+      <select id="liveRes" class="pill" aria-label="Live resolution"><option value="320" selected>Fast · 320</option><option value="640">Accurate · 640</option></select>
+    </div>
+    <div class="stage square">
+      <video id="video" playsinline muted hidden></video>
+      <canvas id="liveView"></canvas>
+      <div id="livePlaceholder" class="placeholder">Rear camera, centre square crop (Fast: 320 × 320, Accurate: 640 × 640).<br>Point it at the ground from above.</div>
+    </div>
+    <p class="hint">Live mode needs the HTTPS address. Each frame is segmented on the phone; the counter shows end-to-end FPS.</p>
+  </section>
+
+  <!-- BENCHMARK -->
+  <section id="tab-bench" class="panel">
+    <div class="card">
+      <h2>Jury benchmark · 640 × 640</h2>
+      <div class="row">
+        <label>Runs <input id="nRuns" type="number" value="100" min="10" max="2000"></label>
+        <label>Warm-up <input id="nWarm" type="number" value="10" min="0" max="100"></label>
+      </div>
+      <div class="row">
+        <label class="grow">Sustained test (min) <input id="nMinutes" type="number" value="5" min="1" max="30"></label>
+      </div>
+      <div class="actions">
+        <button id="benchBtn" class="btn primary">Run benchmark</button>
+        <button id="sustainBtn" class="btn">Sustained / thermal</button>
+      </div>
+      <div class="progress"><div id="benchBar"></div></div>
+      <p id="benchMsg" class="hint">Tip: put the phone in airplane mode first — everything runs locally.</p>
+    </div>
+    <div class="grid">
+      <div class="stat"><span class="k">Latency p50</span><span id="bP50" class="v">–</span><span class="u">ms</span></div>
+      <div class="stat"><span class="k">Latency p95</span><span id="bP95" class="v">–</span><span class="u">ms</span></div>
+      <div class="stat"><span class="k">Throughput</span><span id="bFps" class="v">–</span><span class="u">FPS</span></div>
+      <div class="stat"><span class="k">End-to-end p50</span><span id="bE2E" class="v">–</span><span class="u">ms</span></div>
+    </div>
+    <div class="card">
+      <h3>Latency over time</h3>
+      <canvas id="chart" height="160" aria-label="Latency per run"></canvas>
+      <p class="hint">A rising curve during the sustained test means thermal throttling.</p>
+    </div>
+    <div class="card">
+      <h3>Run details</h3>
+      <table id="benchTable"></table>
+      <div class="actions"><button id="exportBtn" class="btn" disabled>Save results (JSON)</button></div>
+    </div>
+  </section>
+
+  <!-- DEVICE -->
+  <section id="tab-about" class="panel">
+    <div class="card">
+      <h2>Settings</h2>
+      <label class="slider">Confidence <input id="conf" type="range" min="0.05" max="0.9" step="0.05" value="0.35"><b id="confVal">0.35</b></label>
+      <label class="slider">Backend
+        <select id="backend"><option value="auto">Auto (WebGPU → WASM)</option><option value="webgpu">WebGPU (GPU)</option><option value="wasm">WebAssembly (CPU)</option></select>
+      </label>
+      <div class="actions"><button id="reloadBtn" class="btn">Apply (reloads)</button></div>
+    </div>
+    <div class="card"><h2>Device & model</h2><table id="deviceTable"></table></div>
+    <div class="card small">
+      <p><b>Model.</b> YOLO11s-seg (10.1 M parameters, 33.2 GFLOPs), trained on the balanced TUN-MED-MAR-UAV-LITTER dataset;
+      mask mAP50-95 0.725 on never-seen images. ONNX FP32, input 1×3×640×640, run by ONNX Runtime Web.</p>
+      <p><b>Team Rombatakaya</b> · Yasmine Zghal · Khaled Cheniour · Mohamed Amar · GREENATHON 1.0</p>
+    </div>
+  </section>
+</main>
+
+<script src="vendor/ort.all.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

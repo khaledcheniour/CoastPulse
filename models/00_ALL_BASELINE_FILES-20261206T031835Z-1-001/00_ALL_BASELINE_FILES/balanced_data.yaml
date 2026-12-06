@@ -1,0 +1,12 @@
+names:
+- Cardboar
+- Fabrics
+- Glass
+- Metal
+- Other
+- Plastic
+- Wood
+nc: 7
+test: /kaggle/working/balanced_dataset/test/images
+train: /kaggle/working/balanced_dataset/train/images
+val: /kaggle/working/balanced_dataset/valid/images

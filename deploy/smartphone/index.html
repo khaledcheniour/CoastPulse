@@ -28,11 +28,19 @@
   <!-- ANALYSE -->
   <section id="tab-analyse" class="panel active">
     <div class="actions">
-      <label class="btn primary">Take / choose photo
-        <input id="fileInput" type="file" accept="image/*" capture="environment" hidden>
+      <label class="btn primary">📷 Camera
+        <input id="camInput" type="file" accept="image/*" capture="environment" hidden>
       </label>
-      <button id="galleryBtn" class="btn">Gallery</button>
+      <label class="btn">🖼 Gallery
+        <input id="galInput" type="file" accept="image/*" multiple hidden>
+      </label>
+      <button id="urlBtn" class="btn">🔗 Image URL</button>
     </div>
+    <form id="urlForm" class="url-form hidden">
+      <input id="urlField" type="url" inputmode="url" placeholder="Paste an image link (Google: long-press → Copy image address)" required>
+      <button class="btn primary" type="submit">Analyse</button>
+    </form>
+    <p id="pickMsg" class="hint hidden"></p>
     <div id="samples" class="samples" aria-label="Drone test images"></div>
     <div class="stage">
       <canvas id="view"></canvas>

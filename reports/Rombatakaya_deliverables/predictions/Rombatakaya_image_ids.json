@@ -1,0 +1,733 @@
+{
+ "model": "models\\00_ALL_P3_FOUNDATION_FILES-20261206T041209Z-1-001\\00_ALL_P3_FOUNDATION_FILES\\best.pt",
+ "imgsz": 640,
+ "score_threshold": 0.001,
+ "max_det": 100,
+ "categories": {
+  "0": "Cardboar",
+  "1": "Fabrics",
+  "2": "Glass",
+  "3": "Metal",
+  "4": "Other",
+  "5": "Plastic",
+  "6": "Wood"
+ },
+ "images": [
+  {
+   "id": 0,
+   "file_name": "105_jpg.rf.e51a4173bd28ba274a7a8dcbc025e2fe.jpg"
+  },
+  {
+   "id": 1,
+   "file_name": "116_jpg.rf.a56abc7ba91dd45bcc2967ef0228ac03.jpg"
+  },
+  {
+   "id": 2,
+   "file_name": "169_jpg.rf.19ac2a4c8102f5703a3878726988901b.jpg"
+  },
+  {
+   "id": 3,
+   "file_name": "174_jpg.rf.09d654b0b81de67fb20870607c9ab0d7.jpg"
+  },
+  {
+   "id": 4,
+   "file_name": "183_jpg.rf.3e55727d344aeb62e99b2fc8a7f970c4.jpg"
+  },
+  {
+   "id": 5,
+   "file_name": "196_jpg.rf.679c5cfec2770abd7249380d0ec93ea0.jpg"
+  },
+  {
+   "id": 6,
+   "file_name": "88_jpg.rf.e69798a3648bbc1d337e1493d7e957a3.jpg"
+  },
+  {
+   "id": 7,
+   "file_name": "8_jpg.rf.6a065d6b37ed2556264d81088b6498b8.jpg"
+  },
+  {
+   "id": 8,
+   "file_name": "frame_0_patch_1180_0_jpg.rf.7ea5356f8d4e95913251794ee86d9da6.jpg"
+  },
+  {
+   "id": 9,
+   "file_name": "frame_0_patch_1280_320_jpg.rf.2921c3c38d8fbd401aa7654d11e38391.jpg"
+  },
+  {
+   "id": 10,
+   "file_name": "frame_0_patch_2240_640_jpg.rf.06011290552f957f238becf3048f9e8f.jpg"
+  },
+  {
+   "id": 11,
+   "file_name": "frame_0_patch_2240_960_jpg.rf.ba5793023fc09cb819e3adad6ac78ef0.jpg"
+  },
+  {
+   "id": 12,
+   "file_name": "frame_1002_patch_0_0_jpg.rf.597b43b2f6f8eeb40cebe6acee9961f1.jpg"
+  },
+  {
+   "id": 13,
+   "file_name": "frame_1002_patch_1280_640_jpg.rf.9c29d0a26006cab99e68e348797a08a7.jpg"
+  },
+  {
+   "id": 14,
+   "file_name": "frame_1107_patch_1920_0_jpg.rf.603bc1414206f698a8a721ec48abe50d.jpg"
+  },
+  {
+   "id": 15,
+   "file_name": "frame_1113_patch_3200_0_jpg.rf.90b943011e819e464b0e9a02cbe9a8fd.jpg"
+  },
+  {
+   "id": 16,
+   "file_name": "frame_1167_patch_960_0_jpg.rf.8f124fe7748512aa2335c94a8e7f0989.jpg"
+  },
+  {
+   "id": 17,
+   "file_name": "frame_1194_patch_960_0_jpg.rf.f82b70525865710266e0c93c04dccd2f.jpg"
+  },
+  {
+   "id": 18,
+   "file_name": "frame_1245_patch_640_960_jpg.rf.8c9ee767ac346352cd07019b161e8a62.jpg"
+  },
+  {
+   "id": 19,
+   "file_name": "frame_1254_patch_590_590_jpg.rf.4565a2823bad1eed2835f6af618f67d9.jpg"
+  },
+  {
+   "id": 20,
+   "file_name": "frame_1274_patch_0_0_jpg.rf.b0ce28d71cdd0168173d856c5ad4830e.jpg"
+  },
+  {
+   "id": 21,
+   "file_name": "frame_1274_patch_0_590_jpg.rf.62f9077851866d2d8d41767a6b0855c1.jpg"
+  },
+  {
+   "id": 22,
+   "file_name": "frame_1281_patch_320_1280_jpg.rf.aaa13b4e039c5b9b5f3f7a72f6b85aff.jpg"
+  },
+  {
+   "id": 23,
+   "file_name": "frame_1347_patch_2240_320_jpg.rf.ebfe5dad9eea739a31a39b2fd38d1ba8.jpg"
+  },
+  {
+   "id": 24,
+   "file_name": "frame_1539_patch_1920_320_jpg.rf.d66d2045387d9f496d74b175ff4accd6.jpg"
+  },
+  {
+   "id": 25,
+   "file_name": "frame_1557_patch_0_640_jpg.rf.bb9b7f54353fbddb0a7983642439e07c.jpg"
+  },
+  {
+   "id": 26,
+   "file_name": "frame_1557_patch_2880_960_jpg.rf.4fcc5de186b62e438dcc5e128007207f.jpg"
+  },
+  {
+   "id": 27,
+   "file_name": "frame_1680_patch_2240_960_jpg.rf.8efdf99c1063d48129f04766c3329de6.jpg"
+  },
+  {
+   "id": 28,
+   "file_name": "frame_1680_patch_640_320_jpg.rf.ab84eb61f5a8f12337f9fdce978581e2.jpg"
+  },
+  {
+   "id": 29,
+   "file_name": "frame_1683_patch_1280_320_jpg.rf.280503f1cdfb94559f8871110b4acb04.jpg"
+  },
+  {
+   "id": 30,
+   "file_name": "frame_1686_patch_1280_320_jpg.rf.87a6d41e4b3b80ab2e21369f9f50b6eb.jpg"
+  },
+  {
+   "id": 31,
+   "file_name": "frame_1686_patch_960_320_jpg.rf.0a6bdee2ae2f4529aa821cde26b9c3d9.jpg"
+  },
+  {
+   "id": 32,
+   "file_name": "frame_177_patch_1920_1280_jpg.rf.ae873c3511193727fd9ccc7426e3c576.jpg"
+  },
+  {
+   "id": 33,
+   "file_name": "frame_177_patch_1920_960_jpg.rf.a0e5f356fb053396460459d5aace944e.jpg"
+  },
+  {
+   "id": 34,
+   "file_name": "frame_177_patch_3200_0_jpg.rf.0eb1562fcec3fe1af5b642e495ac0c4b.jpg"
+  },
+  {
+   "id": 35,
+   "file_name": "frame_180_patch_2240_960_jpg.rf.f799637aec6b0050223f4f0ec396d1d7.jpg"
+  },
+  {
+   "id": 36,
+   "file_name": "frame_1830_patch_2560_0_jpg.rf.9ee37cea9aea237f5ff4c8cb4835b090.jpg"
+  },
+  {
+   "id": 37,
+   "file_name": "frame_1836_patch_2240_320_jpg.rf.0fe2e1577d6919ed43f7acbd7d2981bb.jpg"
+  },
+  {
+   "id": 38,
+   "file_name": "frame_186_patch_320_640_jpg.rf.5dfb33b19aabe2d83b0562f31fdcb3b8.jpg"
+  },
+  {
+   "id": 39,
+   "file_name": "frame_18_patch_960_1280_jpg.rf.a0eee364ecbbc61ac481cd6a1a6e978a.jpg"
+  },
+  {
+   "id": 40,
+   "file_name": "frame_195_patch_1280_960_jpg.rf.fb88cff67b8fd786d223a9e4a6ab1c6c.jpg"
+  },
+  {
+   "id": 41,
+   "file_name": "frame_1986_patch_0_320_jpg.rf.470e06575a423fa2f841022a0da51b80.jpg"
+  },
+  {
+   "id": 42,
+   "file_name": "frame_1986_patch_1280_320_jpg.rf.2b388388400f921d667d5da17abb59e8.jpg"
+  },
+  {
+   "id": 43,
+   "file_name": "frame_2097_patch_1600_960_jpg.rf.52e9bbac32f7dc899c3e5b6108af6ef1.jpg"
+  },
+  {
+   "id": 44,
+   "file_name": "frame_2097_patch_1920_1280_jpg.rf.c79f22e6a38065f5127cbb8c30489020.jpg"
+  },
+  {
+   "id": 45,
+   "file_name": "frame_2118_patch_960_320_jpg.rf.a48664d292f296e4213a0adda5e15bfa.jpg"
+  },
+  {
+   "id": 46,
+   "file_name": "frame_2160_patch_2560_640_jpg.rf.2a188273bbda0f43157212c83039bbb8.jpg"
+  },
+  {
+   "id": 47,
+   "file_name": "frame_2262_patch_2240_320_jpg.rf.ff9304ffda396cd3d277ddfdd6c74420.jpg"
+  },
+  {
+   "id": 48,
+   "file_name": "frame_2307_patch_0_640_jpg.rf.63f386d2b9a9d89e8b2c221215e3eb96.jpg"
+  },
+  {
+   "id": 49,
+   "file_name": "frame_2307_patch_2240_640_jpg.rf.67f557157cc472a821c5ef6077a125dd.jpg"
+  },
+  {
+   "id": 50,
+   "file_name": "frame_2307_patch_3200_960_jpg.rf.b4a7702d3b957e69bb76cdfa409e265a.jpg"
+  },
+  {
+   "id": 51,
+   "file_name": "frame_2349_patch_2240_960_jpg.rf.ff134d5ac486bc50b5e11d58bd07abbf.jpg"
+  },
+  {
+   "id": 52,
+   "file_name": "frame_2412_patch_2560_1280_jpg.rf.a924396e608a197dfea7e3bee7009ecc.jpg"
+  },
+  {
+   "id": 53,
+   "file_name": "frame_2412_patch_320_640_jpg.rf.9efe93c4a5a8294c77e0e6d3cd6a7b61.jpg"
+  },
+  {
+   "id": 54,
+   "file_name": "frame_2418_patch_2950_1180_jpg.rf.c0ea6a607ddd29805cc4d5510f060162.jpg"
+  },
+  {
+   "id": 55,
+   "file_name": "frame_24_patch_1280_320_jpg.rf.c01c2ccd5a48408faa53b32c86968b9a.jpg"
+  },
+  {
+   "id": 56,
+   "file_name": "frame_2700_patch_1600_640_jpg.rf.cea7ee288e80d840d5f6ee77c3216cb9.jpg"
+  },
+  {
+   "id": 57,
+   "file_name": "frame_2727_patch_1920_320_jpg.rf.3ddf13afd2d426d62ae1388629a84e35.jpg"
+  },
+  {
+   "id": 58,
+   "file_name": "frame_2775_patch_1600_960_jpg.rf.9c16f93fd2e00ca3ac70c9780fe6e9bd.jpg"
+  },
+  {
+   "id": 59,
+   "file_name": "frame_2775_patch_2880_960_jpg.rf.73543f396edb11c5cc2bee43f0537447.jpg"
+  },
+  {
+   "id": 60,
+   "file_name": "frame_2775_patch_3200_640_jpg.rf.ca557c8e3036e266f8b2b1da1a2d9382.jpg"
+  },
+  {
+   "id": 61,
+   "file_name": "frame_2949_patch_960_1280_jpg.rf.8e449c13fe9e9d1d01a5e0a997d6b1ac.jpg"
+  },
+  {
+   "id": 62,
+   "file_name": "frame_3069_patch_2240_640_jpg.rf.3e689ecc9b0cbc5058c437bf386433d4.jpg"
+  },
+  {
+   "id": 63,
+   "file_name": "frame_3069_patch_640_320_jpg.rf.cb017f18c4feaf395cb79fed7d8f4c11.jpg"
+  },
+  {
+   "id": 64,
+   "file_name": "frame_3222_patch_1600_960_jpg.rf.0d27f660900382a34b0719bbc09f3cc9.jpg"
+  },
+  {
+   "id": 65,
+   "file_name": "frame_3222_patch_2560_0_jpg.rf.5a29a8721fe71bef924374180290f2cd.jpg"
+  },
+  {
+   "id": 66,
+   "file_name": "frame_3228_patch_1600_960_jpg.rf.816d9043a75eb23f678369c2cd980ef2.jpg"
+  },
+  {
+   "id": 67,
+   "file_name": "frame_330_patch_3200_1280_jpg.rf.a5483bd549829590d33394fdc08c0a95.jpg"
+  },
+  {
+   "id": 68,
+   "file_name": "frame_3471_patch_3200_1280_jpg.rf.a8c373453ef4a88499d9eefc6bab0a49.jpg"
+  },
+  {
+   "id": 69,
+   "file_name": "frame_4134_patch_0_640_jpg.rf.33a3c831eda509516974a4fba9a3d7d1.jpg"
+  },
+  {
+   "id": 70,
+   "file_name": "frame_4134_patch_960_960_jpg.rf.bcb7bf97c62d709314802920cf7e733a.jpg"
+  },
+  {
+   "id": 71,
+   "file_name": "frame_4146_patch_1920_1280_jpg.rf.50dcc5c608399d84ed7c9a4b62ac47a8.jpg"
+  },
+  {
+   "id": 72,
+   "file_name": "frame_4146_patch_960_320_jpg.rf.bdfa4182303dac1f63d848309964f005.jpg"
+  },
+  {
+   "id": 73,
+   "file_name": "frame_4152_patch_640_0_jpg.rf.305f2961e8d9afb0603f687c157058fb.jpg"
+  },
+  {
+   "id": 74,
+   "file_name": "frame_4158_patch_1600_640_jpg.rf.42b0d67230d139b02610a7721fc712d6.jpg"
+  },
+  {
+   "id": 75,
+   "file_name": "frame_4158_patch_1920_0_jpg.rf.1afbaf4f52f21bbac7564463d739accf.jpg"
+  },
+  {
+   "id": 76,
+   "file_name": "frame_4158_patch_1920_320_jpg.rf.2d13aa39f37cce7497cef23f33eaf538.jpg"
+  },
+  {
+   "id": 77,
+   "file_name": "frame_4305_patch_320_320_jpg.rf.db41234ef559aae686bb749299b9f3de.jpg"
+  },
+  {
+   "id": 78,
+   "file_name": "frame_4353_patch_640_320_jpg.rf.0794c9b4016543ff935ee6851124100f.jpg"
+  },
+  {
+   "id": 79,
+   "file_name": "frame_4422_patch_640_0_jpg.rf.d4ad115dd7b2fdaa63ce7e947c1d2c5d.jpg"
+  },
+  {
+   "id": 80,
+   "file_name": "frame_4431_patch_2560_640_jpg.rf.4d33b4d507164efc88a4ae44e5b8db78.jpg"
+  },
+  {
+   "id": 81,
+   "file_name": "frame_4443_patch_320_320_jpg.rf.9e7780499fae077e16ee4cd95c84422f.jpg"
+  },
+  {
+   "id": 82,
+   "file_name": "frame_4452_patch_2240_640_jpg.rf.4acabb4f8cb28db1306c5fcb673cccc0.jpg"
+  },
+  {
+   "id": 83,
+   "file_name": "frame_4455_patch_3200_640_jpg.rf.36589d09e9a4c8f723065f9502190f17.jpg"
+  },
+  {
+   "id": 84,
+   "file_name": "frame_4464_patch_320_1280_jpg.rf.be2ca4db3e28b7a9e6c1635bd37be458.jpg"
+  },
+  {
+   "id": 85,
+   "file_name": "frame_4464_patch_640_640_jpg.rf.710b51aa4e92891d1f050b82a96c37b6.jpg"
+  },
+  {
+   "id": 86,
+   "file_name": "frame_4467_patch_1280_0_jpg.rf.3d6a4042236de6632239c5eec493f6c3.jpg"
+  },
+  {
+   "id": 87,
+   "file_name": "frame_4467_patch_320_0_jpg.rf.1bbdb4889d890b382eb816e7a20aed98.jpg"
+  },
+  {
+   "id": 88,
+   "file_name": "frame_4473_patch_960_0_jpg.rf.0e8e59d42fce819d94cf815181f28c61.jpg"
+  },
+  {
+   "id": 89,
+   "file_name": "frame_4476_patch_1600_960_jpg.rf.76477c4ccdd79e36a8372dec88879774.jpg"
+  },
+  {
+   "id": 90,
+   "file_name": "frame_4494_patch_1600_1280_jpg.rf.038a3dd348c13cd36fe91b6966d76135.jpg"
+  },
+  {
+   "id": 91,
+   "file_name": "frame_4566_patch_320_640_jpg.rf.f738ff1158db3741e964f3bd32198534.jpg"
+  },
+  {
+   "id": 92,
+   "file_name": "frame_45_patch_2560_1280_jpg.rf.956932a31780b0d1704a3050be2c2723.jpg"
+  },
+  {
+   "id": 93,
+   "file_name": "frame_460_patch_0_590_jpg.rf.6b8f6a86ed2cb389c1c8b5d35aebc243.jpg"
+  },
+  {
+   "id": 94,
+   "file_name": "frame_4683_patch_1600_320_jpg.rf.307b45be6f883364b5e4e102b20204b2.jpg"
+  },
+  {
+   "id": 95,
+   "file_name": "frame_490_patch_1180_1180_jpg.rf.33896d4038a29a7617c8198d713abca0.jpg"
+  },
+  {
+   "id": 96,
+   "file_name": "frame_4992_patch_1920_0_jpg.rf.37ec5c9476ec96bfab4b757c0f67c1fc.jpg"
+  },
+  {
+   "id": 97,
+   "file_name": "frame_5469_patch_1280_0_jpg.rf.46f3bc5508baff243b78bc658d9e6e62.jpg"
+  },
+  {
+   "id": 98,
+   "file_name": "frame_5490_patch_3200_640_jpg.rf.0fd64df72259aa201d51e8b680cb1828.jpg"
+  },
+  {
+   "id": 99,
+   "file_name": "frame_5670_patch_2880_0_jpg.rf.a5da6deaca5f3169795895bd841f956e.jpg"
+  },
+  {
+   "id": 100,
+   "file_name": "frame_5805_patch_960_320_jpg.rf.77fa34552808b7143258b346e21245a1.jpg"
+  },
+  {
+   "id": 101,
+   "file_name": "frame_6072_patch_320_320_jpg.rf.78411b047fb7ce70f22171d2bc063c57.jpg"
+  },
+  {
+   "id": 102,
+   "file_name": "frame_6099_patch_640_1280_jpg.rf.544c06bfcf69dd35897279f3a8cf840d.jpg"
+  },
+  {
+   "id": 103,
+   "file_name": "frame_621_patch_1920_1280_jpg.rf.aa6d32be80d086fbb8d98a078b88c6e0.jpg"
+  },
+  {
+   "id": 104,
+   "file_name": "frame_6267_patch_320_640_jpg.rf.95298b6985f154c50942838be6623284.jpg"
+  },
+  {
+   "id": 105,
+   "file_name": "frame_6300_patch_320_1280_jpg.rf.57ed8c27e373c68954832d374a4a4e19.jpg"
+  },
+  {
+   "id": 106,
+   "file_name": "frame_63_patch_2240_1280_jpg.rf.e9082b796c1c83f736aea0bb7c86b87d.jpg"
+  },
+  {
+   "id": 107,
+   "file_name": "frame_63_patch_960_640_jpg.rf.7f6d7101e39762e1a7a59c8daf6ae50e.jpg"
+  },
+  {
+   "id": 108,
+   "file_name": "frame_663_patch_2240_0_jpg.rf.e244d8bd02d67dc15a0e13fe1fb447a9.jpg"
+  },
+  {
+   "id": 109,
+   "file_name": "frame_6681_patch_2240_0_jpg.rf.6548dfefa44c8ff00d0933bcdc3b331b.jpg"
+  },
+  {
+   "id": 110,
+   "file_name": "frame_6753_patch_640_0_jpg.rf.9a2d25b85d2aa1f1bca4e8d05920e942.jpg"
+  },
+  {
+   "id": 111,
+   "file_name": "frame_675_patch_1280_0_jpg.rf.00a0369109c171c409688db1bed33780.jpg"
+  },
+  {
+   "id": 112,
+   "file_name": "frame_6762_patch_2880_640_jpg.rf.00efb4f4977c45c7249c0902cc534597.jpg"
+  },
+  {
+   "id": 113,
+   "file_name": "frame_6771_patch_960_320_jpg.rf.90e8444e42f5a8466950faa5cc89fa0d.jpg"
+  },
+  {
+   "id": 114,
+   "file_name": "frame_6777_patch_1920_320_jpg.rf.9909d7e4573afc60851a5f6a1817b783.jpg"
+  },
+  {
+   "id": 115,
+   "file_name": "frame_6810_patch_0_0_jpg.rf.99e657ea29bb929a35c6499b26ca771d.jpg"
+  },
+  {
+   "id": 116,
+   "file_name": "frame_697_patch_2360_590_jpg.rf.3215caed0d943aa75d7594d6ada35fc2.jpg"
+  },
+  {
+   "id": 117,
+   "file_name": "frame_712_patch_1770_0_jpg.rf.32fb43c18e15f8465af7e412a0a3d22d.jpg"
+  },
+  {
+   "id": 118,
+   "file_name": "frame_7167_patch_2880_960_jpg.rf.0943456223d9719fbaf7245a2b71a0c9.jpg"
+  },
+  {
+   "id": 119,
+   "file_name": "frame_72_patch_0_1280_jpg.rf.f68cb9ee5bab3653296ec0035fd6b9e4.jpg"
+  },
+  {
+   "id": 120,
+   "file_name": "frame_72_patch_640_1280_jpg.rf.c729954268279f559d3532a6f0ad269f.jpg"
+  },
+  {
+   "id": 121,
+   "file_name": "frame_7383_patch_320_320_jpg.rf.91caa3c443ed6536ee24b5d9cc0d6942.jpg"
+  },
+  {
+   "id": 122,
+   "file_name": "frame_7482_patch_0_1280_jpg.rf.300d90efc6193827f94d950b0a0d40fe.jpg"
+  },
+  {
+   "id": 123,
+   "file_name": "frame_7617_patch_1600_0_jpg.rf.4f7ae6eb249b5c37195d12c78c9fe8d1.jpg"
+  },
+  {
+   "id": 124,
+   "file_name": "frame_768_patch_320_1280_jpg.rf.4583fd42c99548c534e97733a7c313a8.jpg"
+  },
+  {
+   "id": 125,
+   "file_name": "frame_8124_patch_2560_0_jpg.rf.f0380e035d081d9a1aafb4bb81786343.jpg"
+  },
+  {
+   "id": 126,
+   "file_name": "frame_81_patch_1920_320_jpg.rf.2faa4b9c6660010a41e25dba762ef98c.jpg"
+  },
+  {
+   "id": 127,
+   "file_name": "frame_8343_patch_320_0_jpg.rf.846fa91d4c47fb63e71b602f5f69cbb9.jpg"
+  },
+  {
+   "id": 128,
+   "file_name": "frame_8457_patch_2240_1280_jpg.rf.6fbb1b7d256ee3f0a17231a66de76b01.jpg"
+  },
+  {
+   "id": 129,
+   "file_name": "frame_846_patch_320_960_jpg.rf.bd7414c2a8bdf834508f67e06a662bcc.jpg"
+  },
+  {
+   "id": 130,
+   "file_name": "frame_864_patch_640_0_jpg.rf.081170b9cfd534cfdfe4ef963955e297.jpg"
+  },
+  {
+   "id": 131,
+   "file_name": "frame_881_patch_0_0_jpg.rf.bcf071cb6d66a6670b472c95ab828c19.jpg"
+  },
+  {
+   "id": 132,
+   "file_name": "frame_90_patch_640_1280_jpg.rf.7b57064c2e1d6c74fc94359309d34370.jpg"
+  },
+  {
+   "id": 133,
+   "file_name": "frame_936_patch_590_0_jpg.rf.755113816a4fb0176e18d1d1c984efb2.jpg"
+  },
+  {
+   "id": 134,
+   "file_name": "renamed_DJI_0289_tile_5_0_jpg.rf.1a120662f291ee31f3549241fddc4430.jpg"
+  },
+  {
+   "id": 135,
+   "file_name": "renamed_DJI_0291_tile_3_4_jpg.rf.faf86cc72241109ab6f3bc00db41729c.jpg"
+  },
+  {
+   "id": 136,
+   "file_name": "renamed_DJI_0291_tile_3_9_jpg.rf.3897dafb48de74d2ef10fab0862b254c.jpg"
+  },
+  {
+   "id": 137,
+   "file_name": "renamed_DJI_0295_tile_2_1_jpg.rf.5d9a992c03678c5d971f5cbc3b2e00b3.jpg"
+  },
+  {
+   "id": 138,
+   "file_name": "renamed_DJI_0297_tile_2_0_jpg.rf.c4e13e3aaa88a941ca44acb1108a5879.jpg"
+  },
+  {
+   "id": 139,
+   "file_name": "renamed_DJI_0297_tile_5_2_jpg.rf.8b36e24ff99aff9b681c29cdfb2b1f4e.jpg"
+  },
+  {
+   "id": 140,
+   "file_name": "renamed_DJI_0303_tile_5_1_jpg.rf.fdb5f2848b0db9dde1e511cb38907d12.jpg"
+  },
+  {
+   "id": 141,
+   "file_name": "renamed_DJI_0315_tile_2_8_jpg.rf.6a8a1f5f7728f9c3ee7c5585356a8b34.jpg"
+  },
+  {
+   "id": 142,
+   "file_name": "renamed_DJI_0321_tile_1_10_jpg.rf.1f6b9adba7868a0d11bb494e4fbc79d9.jpg"
+  },
+  {
+   "id": 143,
+   "file_name": "renamed_DJI_0321_tile_2_10_jpg.rf.9f91abde6256620dcfa98bec4e55e95f.jpg"
+  },
+  {
+   "id": 144,
+   "file_name": "renamed_DJI_0321_tile_7_1_jpg.rf.7c9901b5323a4a5867091efb501d4257.jpg"
+  },
+  {
+   "id": 145,
+   "file_name": "renamed_DJI_0323_tile_3_10_jpg.rf.a4da075acef14e44916b7c9d9e91d21d.jpg"
+  },
+  {
+   "id": 146,
+   "file_name": "renamed_DJI_0325_tile_0_6_jpg.rf.5b055117c14dc1b99652f84a01f21f2b.jpg"
+  },
+  {
+   "id": 147,
+   "file_name": "renamed_DJI_0325_tile_1_0_jpg.rf.3cc67687569de6cb283a393145afa539.jpg"
+  },
+  {
+   "id": 148,
+   "file_name": "renamed_DJI_0325_tile_6_10_jpg.rf.2b2e54da3cc07d26b3ac38db8449a772.jpg"
+  },
+  {
+   "id": 149,
+   "file_name": "renamed_DJI_0329_tile_4_1_jpg.rf.e386f9a4ceadb9d0016ed10b9c186623.jpg"
+  },
+  {
+   "id": 150,
+   "file_name": "renamed_DJI_0333_tile_4_10_jpg.rf.e75dc678578e8a06ea55dc1b7c0dcfbd.jpg"
+  },
+  {
+   "id": 151,
+   "file_name": "renamed_DJI_0335_tile_2_9_jpg.rf.afe4d3230623bafe736d5db4e7f4cb72.jpg"
+  },
+  {
+   "id": 152,
+   "file_name": "renamed_DJI_0335_tile_5_7_jpg.rf.0bf9b26167063d690ef8669f41cf6bfe.jpg"
+  },
+  {
+   "id": 153,
+   "file_name": "renamed_DJI_0337_tile_2_5_jpg.rf.845f956c0df4a1d432d4b15f9dfa74fd.jpg"
+  },
+  {
+   "id": 154,
+   "file_name": "renamed_DJI_0337_tile_7_1_jpg.rf.91823a7a68f17686b0c5755f53a3f133.jpg"
+  },
+  {
+   "id": 155,
+   "file_name": "renamed_DJI_0337_tile_7_2_jpg.rf.63351aa6e473bce097c82cdbb0bf411b.jpg"
+  },
+  {
+   "id": 156,
+   "file_name": "renamed_DJI_0339_tile_2_8_jpg.rf.b5f688889f900a475226cc050ed0af36.jpg"
+  },
+  {
+   "id": 157,
+   "file_name": "renamed_DJI_0343_tile_7_4_jpg.rf.57bf7f34f1ab61bab200c809868c3501.jpg"
+  },
+  {
+   "id": 158,
+   "file_name": "renamed_DJI_0363_tile_5_8_jpg.rf.1fbaaf06f851b9c55a3e78c71d0a06e3.jpg"
+  },
+  {
+   "id": 159,
+   "file_name": "renamed_DJI_0379_tile_1_3_jpg.rf.efcbc0b87afc2a0db6d399debb4a37b5.jpg"
+  },
+  {
+   "id": 160,
+   "file_name": "renamed_DJI_0381_tile_7_2_jpg.rf.42f0a42a6c07628bcf69e346bd6c1a92.jpg"
+  },
+  {
+   "id": 161,
+   "file_name": "renamed_DJI_0387_tile_5_6_jpg.rf.25ee6460736128dd9d864730e2a26f47.jpg"
+  },
+  {
+   "id": 162,
+   "file_name": "renamed_DJI_0393_tile_4_3_jpg.rf.559632acf9b1a3b2b1be131fa2c6c744.jpg"
+  },
+  {
+   "id": 163,
+   "file_name": "renamed_DJI_0393_tile_5_6_jpg.rf.6d81a42fbb9e2a648e4f9810a13ee4a3.jpg"
+  },
+  {
+   "id": 164,
+   "file_name": "renamed_DJI_0395_tile_0_2_jpg.rf.20b3cd2731c432ec985ba3653031d00a.jpg"
+  },
+  {
+   "id": 165,
+   "file_name": "renamed_DJI_0395_tile_1_10_jpg.rf.6b4fdf3ec5a8ba0ca061746a1adbafe3.jpg"
+  },
+  {
+   "id": 166,
+   "file_name": "renamed_DJI_0395_tile_1_1_jpg.rf.fc35161add6126cda57ea0d07e152658.jpg"
+  },
+  {
+   "id": 167,
+   "file_name": "renamed_DJI_0397_tile_5_2_jpg.rf.42d4d05cf3eba79063f9885e107e9261.jpg"
+  },
+  {
+   "id": 168,
+   "file_name": "renamed_DJI_0397_tile_6_3_jpg.rf.948776c62f2dd38f1bd8024eb592c566.jpg"
+  },
+  {
+   "id": 169,
+   "file_name": "renamed_DJI_0399_tile_2_10_jpg.rf.434159d11a6cbb179826c4ed4ff4c1b9.jpg"
+  },
+  {
+   "id": 170,
+   "file_name": "renamed_DJI_0399_tile_4_5_jpg.rf.0f5e944db8ef5dad4f97e26986f2dc4f.jpg"
+  },
+  {
+   "id": 171,
+   "file_name": "renamed_DJI_0399_tile_5_5_jpg.rf.7b352a2ae246e2fa46b9c7fa5fee2ee2.jpg"
+  },
+  {
+   "id": 172,
+   "file_name": "renamed_DJI_0399_tile_7_3_jpg.rf.4249461b7cbd246c2045640911209c58.jpg"
+  },
+  {
+   "id": 173,
+   "file_name": "renamed_DJI_0403_tile_7_5_jpg.rf.a8df7bdf165a0386db3a82bb455fa724.jpg"
+  },
+  {
+   "id": 174,
+   "file_name": "renamed_DJI_0447_tile_2_4_jpg.rf.55c80a2a21dc8be376ed14b2f2e47269.jpg"
+  },
+  {
+   "id": 175,
+   "file_name": "renamed_DJI_0451_tile_4_5_jpg.rf.987d820c971ff5f126fe34b3620bb211.jpg"
+  },
+  {
+   "id": 176,
+   "file_name": "renamed_DJI_0473_tile_2_6_jpg.rf.f3428b59f0c630281c1beb7e6d4fb755.jpg"
+  },
+  {
+   "id": 177,
+   "file_name": "renamed_DJI_0477_tile_3_4_jpg.rf.2b41057e75a8e9fa0c256fe082352081.jpg"
+  },
+  {
+   "id": 178,
+   "file_name": "renamed_DJI_0477_tile_6_9_jpg.rf.bd1f1734cafce8b8148d36ae395ac601.jpg"
+  }
+ ]
+}

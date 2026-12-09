@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import type L from "leaflet";
 import { api, CurrentField, Hotspot, Meta, RefreshStatus, SegmentCollection, SegmentDetail, SegmentProps, Stats } from "../client";
 import { CurrentLegend, DataBadge, HotspotList, KpiCards, Legend, SegmentList, SegmentPanel } from "../components/Panels";
@@ -19,7 +19,7 @@ function boundsOf(g: GeoJSON.Geometry): L.LatLngBoundsExpression {
   return [[s, w], [n, e]];
 }
 
-export function OverviewPage() {
+export function OverviewPage({ nav }: { nav?: ReactNode }) {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [data, setData] = useState<SegmentCollection | null>(null);
   const [hotspots, setHotspots] = useState<Hotspot[]>([]);
@@ -142,7 +142,10 @@ export function OverviewPage() {
           <span className="logo">≋</span> CoastPulse
           <span className="page-title">Coastal Risk Overview</span>
         </div>
-        <DataBadge meta={meta} />
+        <div className="appbar-right">
+          {nav}
+          <DataBadge meta={meta} />
+        </div>
       </header>
 
       <div className="layout">

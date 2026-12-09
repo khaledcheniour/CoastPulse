@@ -77,3 +77,69 @@ Speakers are a suggestion: change the split as you like. Times are cumulative.
 - **Where is the foundation-model gain?** Not significant yet (+0.2 pt within the 0.5 pt seed noise). SAM 2 refinement is the next step.
 - **Is it really on-device?** Yes: ONNX Runtime Web runs in the phone's browser; airplane mode during the demo proves it.
 - **Energy?** Measured with the USB power meter at the board session: [__] W, [__] J/image.
+
+---
+
+## Part 3. Prepared answers for the jury (ablation, seeds, epochs, test results)
+
+All numbers: mask mAP50-95 on the 95 never-seen test images (310 objects), pycocotools.
+
+### 1. "Explain your ablation table. Why is the baseline your best model?"
+**Short answer (20 s):** "Our agent ran 11 experiments. Nothing beat the plain balanced YOLO11s by more than the noise between
+two training runs, which is 0.9 point. So we kept the simplest model: fewer moving parts, same accuracy, same speed."
+
+**Numbers to quote if asked:**
+| Change vs. baseline (0.723 ± 0.005) | Score | Effect | Verdict |
+|---|---|---|---|
+| + copy-paste, mixup, 30 epochs (P3) | 0.725 | +0.2 pt, below noise | tie, so this is the model in the app |
+| + SAM 2 re-draws the masks | 0.604 | −12.1 pt, 13× slower | rejected |
+| + DINOv2 re-scores the classes | 0.713 | −1.2 pt, 1.7× slower | rejected |
+| RF-DETR-Seg (DINOv2 backbone, 33 M params) | 0.598 | −12.5 pt, 3.3× heavier | rejected |
+| YOLO11n (smaller model) | 0.658 | −6.5 pt | rejected |
+| 416 px input | 0.679 | −4.6 pt, 2.4× faster | plan B for slow phones |
+| INT8 | 0.707 | −1.8 pt, 3.8× smaller file | for boards with INT8 accelerators |
+
+**Why SAM 2 hurts (likely follow-up):** "SAM 2 finds the same objects (mAP50 stays 0.873) but draws finer outlines than the
+annotators' polygons. The metric compares with the polygons, so at strict IoU it loses. It is a label-style mismatch, not bad
+segmentation. The right use is to clean the training labels, then retrain."
+
+**Why "baseline" and "P3" both appear:** "Seed 42 baseline scores 0.727, P3 0.725: a 0.2-point gap, four times smaller than the
+noise. Statistically they are the same model; we ship P3."
+
+### 2. "Why only 2 seeds? The challenge asks for 3 to 5."
+**Short answer (20 s):** "Compute budget. One training run takes about 4.4 hours on a Kaggle GPU. In 36 hours we chose to spend
+the GPU time on two seeds plus three different experiments (P3, RF-DETR, YOLO11n) rather than on five copies of the same run.
+If we count P3, we have three runs of the same architecture: 0.727, 0.720, 0.725, a spread of 0.7 point."
+
+**Why it is still enough for our conclusions:** "Two seeds give us the size of the noise: σ = 0.5 point. Every effect we claim
+is much larger: SAM 2 −12, 416 px −4.6, INT8 −1.8. The only effect smaller than the noise is P3 vs. baseline, and we call it a
+tie, we do not claim a gain. With more time, 3 more seeds is the first thing we'd add."
+
+### 3. "Why 25 epochs?"
+**Short answer (20 s):** "We start from COCO-pretrained weights, so the model converges fast: validation mAP50 reached 0.948
+by epoch 25. We used AdamW at a low learning rate (0.001) for stable fine-tuning, early-stopping patience 8, and mosaic off for
+the last 10 epochs so the model finishes on realistic, non-mosaic images. 25 epochs fits one run in about 4.4 GPU hours."
+
+**Evidence that more epochs would not change much:** "The P3 run trained 30 epochs with a cosine schedule: +0.2 point on
+never-seen images, within noise."
+
+**Be honest if they look at Fig. 4:** "The curves still rise slightly at epoch 25, so a longer run might gain a little. But
+our validation set shares near-duplicates with training, so it overestimates. We judged by the never-seen test, where 30
+epochs gave no significant gain."
+
+### 4. "What are your results on the test set?"
+**Short answer (25 s):** "On 95 test images that have no copy in training: mask mAP50-95 = 0.723 ± 0.005 over two seeds,
+mask mAP50 = 0.875, mIoU = 0.779. Best classes: Glass 0.856 and Plastic 0.840. Hardest: 'Other' at 0.560, because it is a
+catch-all class with very different objects."
+
+**Why not the full official test split:** "93 % of the official test images (1,345 of 1,440) have a copy in training:
+flipped or rotated. On those, the same model scores about 0.82: 10 points of 'free' accuracy from memorisation. We report the
+honest number. The jury's predictions file is produced with the same model by `make_submission.py`."
+
+| Seed | mask mAP50-95 | mask mAP50 | mIoU |
+|---|---|---|---|
+| 42 | 0.727 | 0.879 | 0.768 |
+| 123 | 0.720 | 0.872 | 0.789 |
+| **mean ± std** | **0.723 ± 0.005** | **0.875 ± 0.004** | **0.779 ± 0.015** |
+
+File: `reports/submission/Rombatakaya_2_seeds_test_results.csv`.

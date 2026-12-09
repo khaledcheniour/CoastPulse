@@ -386,12 +386,45 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   if (t.dataset.tab !== "live" && S.live) toggleLive();
   if (t.dataset.tab === "about") fillDevice();
 }));
-$("fileInput").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  const img = await loadImage(URL.createObjectURL(f)); document.querySelectorAll(".samples img").forEach(x => x.classList.remove("sel"));
-  analyse(img); e.target.value = "";
+/* ---- user images: camera, gallery (several at once), image URL (downloaded by the laptop), clipboard paste */
+function pickMsg(text) { const m = $("pickMsg"); m.textContent = text || ""; m.classList.toggle("hidden", !text); }
+
+/** Put user images at the front of the thumbnail strip and analyse the first one. */
+async function addUserImages(urls, label) {
+  if (!urls.length) return;
+  const strip = $("samples");
+  const thumbs = urls.map((u, i) => {
+    const im = document.createElement("img");
+    im.src = u; im.className = "user"; im.alt = `${label} ${i + 1}`;
+    return im;
+  });
+  strip.prepend(...thumbs); strip.scrollLeft = 0;
+  document.querySelectorAll(".samples img").forEach(x => x.classList.toggle("sel", x === thumbs[0]));
+  pickMsg(urls.length > 1 ? `${urls.length} images added: tap a thumbnail to analyse the next one.` : "");
+  try { analyse(await loadImage(urls[0])); } catch (_) { pickMsg("This file is not an image the browser can read."); }
+}
+const filesToUrls = files => [...files].filter(f => f.type.startsWith("image/")).map(f => URL.createObjectURL(f));
+$("camInput").addEventListener("change", e => { addUserImages(filesToUrls(e.target.files), "Camera photo"); e.target.value = ""; });
+$("galInput").addEventListener("change", e => { addUserImages(filesToUrls(e.target.files), "Gallery photo"); e.target.value = ""; });
+$("urlBtn").addEventListener("click", () => { $("urlForm").classList.toggle("hidden"); $("urlField").focus(); });
+$("urlForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const u = $("urlField").value.trim(); if (!u) return;
+  pickMsg("Downloading the image through the laptop…");
+  try {
+    const r = await fetch("fetch?url=" + encodeURIComponent(u));
+    if (!r.ok) throw new Error(await r.text());
+    addUserImages([URL.createObjectURL(await r.blob())], "Web image");
+    $("urlForm").classList.add("hidden"); $("urlField").value = "";
+  } catch (err) {
+    pickMsg("Could not load it: " + (err.message || err) + ". Use the image's own address (long-press the picture → Copy image address), "
+      + "or save the picture to the phone and use Gallery. The laptop needs internet for links.");
+  }
 });
-$("galleryBtn").addEventListener("click", () => { const i = $("fileInput"); i.removeAttribute("capture"); i.click(); setTimeout(() => i.setAttribute("capture", "environment"), 500); });
+document.addEventListener("paste", e => {
+  const files = [...(e.clipboardData?.items || [])].filter(i => i.type.startsWith("image/")).map(i => i.getAsFile());
+  if (files.length) addUserImages(filesToUrls(files), "Pasted image");
+});
 $("samples").innerHTML = SAMPLES.map((s, i) => `<img src="${s}" alt="Drone test image ${i + 1}" data-i="${i}">`).join("");
 $("samples").addEventListener("click", async e => {
   if (e.target.tagName !== "IMG") return;

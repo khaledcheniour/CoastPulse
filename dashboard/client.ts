@@ -90,6 +90,54 @@ export type RefreshStatus = {
 
 export type SegmentDetail = Record<string, string | number | boolean | null> & { segment_id: number };
 
+// ---- P6 AutoML scientific agent (src/automl_agent/agent.py)
+export type Experiment = {
+  id: string;
+  group: "seeds" | "resolution" | "precision" | "teachers";
+  ckpt: string;
+  imgsz: number;
+  precision: "fp32" | "int8";
+  teacher: string;
+  seed: number | null;
+  train_epochs: number | null;
+  mask_map50_95: number;
+  mask_map50: number;
+  miou: number;
+  per_class_ap: Record<string, number>;
+  latency_p50_ms: number;
+  latency_p95_ms: number;
+  teacher_ms: number;
+  model_mb: number;
+  duration_s: number;
+  timestamp: string;
+  j_per_image: number | null;
+  pareto: boolean;
+  versions: Record<string, string>;
+};
+
+type SeedStat = { n: number; mean: number; std: number | null; runs: number[] };
+type Pick = { id: string; mask_map50_95: number; latency_p95_ms: number } | null;
+
+export type AutomlSummary = {
+  experiments: Experiment[];
+  pareto_front: string[];
+  seed_stats: Record<string, SeedStat>;
+  decision: Record<string, Pick>;
+  updated_utc: string;
+  energy_file: boolean;
+};
+
+export type AgentStatus = {
+  state: "idle" | "running" | "done" | "error";
+  mode: "report" | "run" | null;
+  only: string[];
+  started_utc: string | null;
+  finished_utc: string | null;
+  returncode: number | null;
+  log: string[];
+  current: string | null;
+};
+
 async function get<T>(path: string, init?: RequestInit): Promise<T> {
   const r = await fetch(`/api${path}`, init);
   if (!r.ok) {
@@ -114,6 +162,13 @@ export const api = {
   currentField: () => get<CurrentField>("/currents/field?mode=live&hours=24&pad=1"),
   refresh: (days: number) => get<RefreshStatus>(`/refresh?days=${days}`, { method: "POST" }),
   refreshStatus: () => get<RefreshStatus>("/refresh"),
+  automl: () => get<AutomlSummary>("/automl"),
+  automlStatus: () => get<AgentStatus>("/automl/status"),
+  automlRun: (mode: "report" | "run", only: string[] = []) => {
+    const q = new URLSearchParams({ mode });
+    only.forEach((o) => q.append("only", o));
+    return get<AgentStatus>(`/automl/run?${q}`, { method: "POST" });
+  },
   stats: (types: string[], prot: boolean | null) => {
     const q = new URLSearchParams();
     types.forEach((t) => q.append("beach_type", t));

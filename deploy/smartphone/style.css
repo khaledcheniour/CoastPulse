@@ -47,6 +47,10 @@ h2 { margin: 0 0 10px; font-size: 16px; } h3 { margin: 0 0 8px; font-size: 14px;
 .samples img { width: 68px; height: 68px; object-fit: cover; border-radius: 10px; flex: none; scroll-snap-align: start;
   border: 2px solid transparent; box-shadow: var(--shadow); }
 .samples img.sel { border-color: var(--accent); }
+.samples img.user { outline: 2px dashed var(--accent); outline-offset: -4px; }
+.url-form { display: flex; gap: 8px; margin: 0 0 10px; }
+.url-form input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font: 14px system-ui, sans-serif; }
+.hidden { display: none !important; }
 
 .stage { position: relative; background: #0d1f26; border-radius: var(--radius); overflow: hidden; min-height: 240px;
   display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); }

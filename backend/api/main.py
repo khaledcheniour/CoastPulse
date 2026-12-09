@@ -167,3 +167,79 @@ def refresh(days: int = Query(7, ge=1, le=60)):
 @app.get("/refresh")
 def refresh_status():
     return _refresh
+
+
+# ---------------------------------------------------------------- P6 AutoML scientific agent
+# The dashboard reads the agent's results and can launch it (src/automl_agent/agent.py) as a subprocess.
+import json  # noqa: E402
+import os  # noqa: E402
+import subprocess  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+_ROOT = Path(__file__).resolve().parents[2]
+_AUTOML = _ROOT / "reports" / "automl"
+_AGENT_LOG = _AUTOML / "agent_run.log"
+_agent = {"state": "idle", "mode": None, "only": [], "started_utc": None, "finished_utc": None,
+          "returncode": None, "proc": None}
+_agent_lock = threading.Lock()
+_NOISE = ("Warning", "warnings.warn", "xFormers", "%|")
+
+
+def _agent_watch(proc: subprocess.Popen) -> None:
+    rc = proc.wait()
+    _agent.update(state="done" if rc == 0 else "error", returncode=rc, proc=None,
+                  finished_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+
+
+def _agent_public() -> dict:
+    lines = []
+    if _AGENT_LOG.exists():
+        lines = [l for l in _AGENT_LOG.read_text(encoding="utf-8", errors="replace").splitlines()
+                 if l.strip() and not any(n in l for n in _NOISE)]
+    current = next((l.split("launching", 1)[1].strip(" …") for l in reversed(lines) if "launching" in l), None)
+    return {k: v for k, v in _agent.items() if k != "proc"} | {"log": lines[-60:], "current": current}
+
+
+@app.get("/automl")
+def automl_results():
+    """Experiments, seed statistics, Pareto front and decision written by the agent."""
+    f = _AUTOML / "summary.json"
+    if not f.exists():
+        raise HTTPException(404, "No agent results yet: run src/automl_agent/agent.py")
+    data = json.loads(f.read_text(encoding="utf-8"))
+    data["updated_utc"] = datetime.fromtimestamp(f.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
+    data["energy_file"] = (_AUTOML / "energy_measurements.json").exists()
+    return data
+
+
+@app.get("/automl/status")
+def automl_status():
+    return _agent_public()
+
+
+@app.post("/automl/run")
+def automl_run(mode: str = Query("report", pattern="^(report|run)$"), only: list[str] = Query(default=[])):
+    """mode=report: rebuild tables / Pareto from the log (seconds). mode=run: launch the experiments that are not
+    in the log yet; with ``only`` the listed experiments are removed from the log first and re-run live."""
+    with _agent_lock:
+        if _agent["state"] == "running":
+            return _agent_public()
+        log = _AUTOML / "experiments.jsonl"
+        if mode == "run" and only and log.exists():
+            known = {json.loads(l)["id"] for l in log.read_text(encoding="utf-8").splitlines() if l.strip()}
+            bad = [o for o in only if o not in known]
+            if bad:
+                raise HTTPException(400, f"unknown experiment id(s): {bad}")
+            keep = [l for l in log.read_text(encoding="utf-8").splitlines() if l.strip() and json.loads(l)["id"] not in only]
+            log.write_text("\n".join(keep) + "\n", encoding="utf-8")
+        cmd = [sys.executable, "-u", str(_ROOT / "src" / "automl_agent" / "agent.py")]
+        cmd += ["--report"] if mode == "report" else (["--only", *only] if only else [])
+        _AUTOML.mkdir(parents=True, exist_ok=True)
+        out = open(_AGENT_LOG, "w", encoding="utf-8")
+        proc = subprocess.Popen(cmd, cwd=_ROOT, stdout=out, stderr=subprocess.STDOUT,
+                                env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        _agent.update(state="running", mode=mode, only=only, returncode=None, proc=proc, finished_utc=None,
+                      started_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+        threading.Thread(target=_agent_watch, args=(proc,), daemon=True).start()
+    return _agent_public()

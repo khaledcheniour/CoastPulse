@@ -30,3 +30,8 @@ deploy/smartphone/qr_phone_link.png
 tunmed_litter_balanced.zip
 models/*.zip
 models/roboflow/*.pt
+
+# AutoML agent exported/quantised models (rebuilt by src/automl_agent/agent.py)
+runs/automl/
+models/sam2.1_t.pt
+reports/Rombatakaya_deliverables.zip
